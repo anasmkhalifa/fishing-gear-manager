@@ -1,0 +1,1120 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>مدير عدة الصيد</title>
+<meta name="theme-color" content="#0b5d7e">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="icon-192.png">
+<link rel="icon" href="icon-192.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="عدة الصيد">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;
+--bg:light-dark(#ffffff,#06161e);--ink:light-dark(#0c1d26,#e8f1f5);--mute:light-dark(#4f6470,#9db3bf);
+--sea:light-dark(#0b5d7e,#0e4a63);--sea2:light-dark(#e3f1f7,#0c2733);--line:light-dark(#d3e2ea,#1d3a48);
+--acc:#e8552b;--ok:light-dark(#0f7a4a,#4fd197);--warn:light-dark(#a15c00,#ffbf5a);--bad:light-dark(#c0262d,#ff7b7f);
+--card:light-dark(#ffffff,#0a2029);--tag:light-dark(#0b5d7e,#7fd0ef)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}[hidden]{display:none!important}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "IBM Plex Sans Arabic",Tahoma,sans-serif;overflow-x:clip}
+button,input,select,textarea{font:inherit;color:inherit}
+header{background:var(--sea);color:#fff;padding:calc(20px + env(safe-area-inset-top)) 16px 0}
+.wrap{max-width:1240px;margin:0 auto}
+header h1{margin:0;font-size:clamp(30px,5vw,44px);line-height:1.05;font-weight:700}
+header p{margin:6px 0 14px;opacity:.88;max-width:62ch}
+nav{display:flex;gap:2px;overflow-x:auto;scrollbar-width:none}
+nav a{flex:none;color:#fff;text-decoration:none;padding:11px 15px;border-radius:12px 12px 0 0;font-weight:500;opacity:.85;white-space:nowrap}
+nav a.on{background:var(--bg);color:var(--ink);opacity:1}
+main{padding:20px 16px 48px}
+h2.sec{font-size:22px;margin:28px 0 10px;line-height:1.25}
+h3{margin:18px 0 8px;font-size:18px}
+.lead{max-width:68ch;margin-top:0}
+.bar{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-bottom:14px}
+.chip{border:1px solid var(--line);background:var(--card);border-radius:999px;padding:8px 14px;min-height:44px;cursor:pointer}
+.chip.on{background:var(--sea);border-color:var(--sea);color:#fff}
+.chip b{font-weight:500;opacity:.7;margin-inline-start:4px}
+input,select,textarea{border:1px solid var(--line);background:var(--card);border-radius:10px;padding:10px 12px;font-size:16px;min-height:44px;width:100%}
+textarea{min-height:70px}
+:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+.btn{border:0;background:var(--acc);color:#fff;border-radius:10px;padding:10px 18px;min-height:44px;font-weight:700;cursor:pointer}
+.btn.ghost{background:transparent;color:var(--ink);border:1px solid var(--line);font-weight:500}
+.btn.sm{min-height:36px;padding:5px 11px;font-size:14px}
+.grow{flex:1 1 220px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,290px),1fr));gap:12px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px;display:flex;flex-direction:column;gap:8px}
+.card h3,.card h4{margin:0;font-size:17px;line-height:1.3}
+.sub,.note{color:var(--mute);font-size:14px}
+.specs{display:flex;flex-wrap:wrap;gap:6px}
+.specs span{background:var(--sea2);border-radius:6px;padding:2px 8px;font-size:14px}
+.tags{display:flex;flex-wrap:wrap;gap:6px}
+.tags span{font-size:13px;color:var(--tag);border:1px solid currentColor;border-radius:999px;padding:1px 8px}
+.acts{display:flex;flex-wrap:wrap;gap:6px;margin-top:auto;padding-top:4px;align-items:center}
+.qty{display:inline-flex;align-items:center;gap:4px;margin-inline-end:auto}
+.qty b{min-width:2ch;text-align:center}
+.empty{border:2px dashed var(--line);border-radius:16px;padding:28px 20px;text-align:center;color:var(--mute)}
+.empty .btn{margin:4px}
+dialog{border:0;border-radius:16px;padding:0;width:min(700px,calc(100% - 24px));background:var(--bg);color:var(--ink);max-height:92vh}
+dialog::backdrop{background:#0008}
+.dlg{padding:20px}
+.dlg h2{margin:0 0 12px;font-size:22px}
+.fields{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px 12px}
+.fields label{display:flex;flex-direction:column;gap:4px;font-size:14px;color:var(--mute)}
+.fields .full{grid-column:1/-1}
+.fields .u{font-size:12px}
+@media(max-width:480px){.fields{grid-template-columns:minmax(0,1fr)}}
+.techpick{display:flex;flex-wrap:wrap;gap:6px}
+.techpick label{flex-direction:row;align-items:center;gap:6px;border:1px solid var(--line);border-radius:999px;padding:6px 12px;cursor:pointer;color:var(--ink);min-height:40px}
+.techpick input{width:auto;min-height:0}
+.techpick label:has(input:checked){background:var(--sea);color:#fff;border-color:var(--sea)}
+.row{display:flex;gap:8px;flex-wrap:wrap;justify-content:flex-end;margin-top:14px}
+.verdict{border-radius:14px;padding:16px 20px;margin:16px 0;color:#fff;font-size:20px;font-weight:700}
+.verdict small{display:block;font-weight:400;font-size:15px;opacity:.95;margin-top:4px}
+.v-ok{background:#0f7a4a}.v-warn{background:#a15c00}.v-bad{background:#c0262d}.v-dup{background:#5b3fa0}
+.res{list-style:none;padding:0;margin:0;display:flex;flex-direction:column;gap:8px}
+.res li{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:10px 14px;border-inline-start:5px solid var(--line)}
+li.ok,.card.ok{border-inline-start:5px solid var(--ok)}li.warn,.card.warn{border-inline-start:5px solid var(--warn)}li.bad,.card.bad{border-inline-start:5px solid var(--bad)}
+.m{font-size:15px;margin:2px 0}
+.m.ok::before{content:"✓ ";color:var(--ok)}.m.warn::before{content:"! ";color:var(--warn);font-weight:700}.m.bad::before{content:"✕ ";color:var(--bad)}.m.info::before{content:"• ";color:var(--mute)}
+.parts{display:flex;flex-wrap:wrap;gap:6px;align-items:center}
+.parts span{background:var(--sea2);border-radius:8px;padding:3px 10px}
+.parts span.miss{background:transparent;border:1px dashed var(--bad);color:var(--bad)}
+.badge{display:inline-block;font-size:13px;font-weight:700;border-radius:999px;padding:2px 10px;color:#fff}
+.b-ready{background:#0f7a4a}.b-inc{background:#c0262d}
+.banner{background:var(--sea2);border-radius:12px;padding:10px 14px;margin-bottom:14px;font-size:14px}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,150px),1fr));gap:12px}
+.stat{background:var(--sea2);border-radius:14px;padding:14px 16px;text-decoration:none;color:inherit}
+.stat b{display:block;font-size:40px;line-height:1.1;font-weight:700}
+.stat.hot b{color:var(--acc)}
+.cov{display:flex;flex-direction:column;gap:8px}
+.cov div{display:grid;grid-template-columns:minmax(110px,190px) minmax(0,1fr) auto;gap:10px;align-items:center;font-size:15px}
+.cov i{display:flex;height:14px;border-radius:7px;background:var(--sea2);overflow:hidden}
+.cov i s{background:var(--ok)}.cov i u{background:var(--warn)}
+table{border-collapse:collapse;width:100%;background:var(--card);border-radius:12px;overflow:hidden}
+td,th{border-bottom:1px solid var(--line);padding:9px 12px;text-align:start;vertical-align:top}
+th{width:30%;color:var(--mute);font-weight:500}
+details:not(.more){margin-top:28px;border-top:1px solid var(--line);padding-top:10px}
+summary{cursor:pointer;font-weight:500;min-height:44px;display:flex;align-items:center}
+
+.more{grid-column:1/-1;margin:4px 0 0;border:1px dashed var(--line);border-radius:12px;padding:0 12px 12px}.more summary{color:var(--sea)}
+.quick{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,190px),1fr));gap:10px;margin-bottom:18px}.quick .btn{min-height:54px;font-size:17px}
+.photo{display:none}.canphoto .photo{display:flex}
+.photo label.btn{display:inline-flex;align-items:center;gap:6px;cursor:pointer}
+.filled{outline:2px solid var(--ok);outline-offset:1px}
+@media(max-width:700px){
+ header{padding-top:14px}header p{display:none}header h1{font-size:28px}
+ nav{position:fixed;bottom:0;left:0;right:0;z-index:20;background:var(--sea);padding:6px 4px calc(6px + env(safe-area-inset-bottom));gap:2px;box-shadow:0 -2px 12px #0003}
+ nav a{flex:1 1 0;text-align:center;border-radius:10px;padding:10px 2px;font-size:13px;white-space:nowrap}
+ nav a.on{background:#fff;color:#0b5d7e}
+ main{padding:14px 12px 96px}
+ h2.sec{font-size:20px}
+ .stat b{font-size:32px}
+ dialog{width:100%;max-height:100dvh;height:100dvh;border-radius:0;margin:0;max-width:100%}
+ .dlg{padding:16px 14px calc(20px + env(safe-area-inset-bottom))}
+ .dlg .row{position:sticky;bottom:0;background:var(--bg);padding:10px 0;margin-bottom:-10px}
+}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
+</style>
+</head>
+<body>
+<header><div class="wrap">
+<div style="display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap"><h1>مدير عدة الصيد</h1><div id="who" hidden style="display:flex;gap:8px;align-items:center"><span>أهلًا، <b id="whoname"></b></span><button class="btn ghost sm" id="logout" style="color:#fff;border-color:#ffffff66">تغيير الاسم</button></div></div>
+<p>إيه اللي عندك، إيه أحسن تركيبات تعملها بيها، إيه طرق الصيد اللي تقدر تمارسها، وإيه اللي ناقصك تشتريه.</p>
+<form id="hs" class="bar" style="margin-bottom:12px"><input class="grow" id="hq" type="search" placeholder="دوّر في عدتك: مثلًا برايد 30lb، عود 2.7، مكنة 5000" style="background:#fff;color:#0c1d26;border:0"><button class="btn">بحث</button></form>
+<nav id="nav"></nav>
+</div></header>
+<main><div class="wrap">
+<div id="status" class="banner" hidden></div>
+<section id="view"></section>
+<details id="bk" hidden><summary>نسخة احتياطية (مهم: عدتك محفوظة على الجهاز ده بس)</summary>
+<p class="note">نزّل ملف بعدتك كلها واحتفظ بيه (ابعته لنفسك على واتساب أو الإيميل). لو غيّرت الموبايل أو مسحت المتصفح، ارفع الملف ده ترجع عدتك.</p>
+<div class="row" style="justify-content:flex-start"><button class="btn" id="dl">احفظ / ابعت نسخة احتياطية</button><label class="btn ghost" style="display:inline-flex;align-items:center;cursor:pointer"><input type="file" id="upf" accept=".json,application/json" hidden>رجّع من ملف</label><span id="dlmsg" class="note"></span></div>
+<p class="note">أو انسخها كنص:</p>
+<div class="row" style="justify-content:flex-start"><button class="btn ghost" id="cp">انسخ كل البيانات</button><span id="cpmsg" class="note"></span></div>
+<textarea id="imp" placeholder="الصق هنا نص النسخة الاحتياطية" style="margin-top:10px"></textarea>
+<div class="row" style="justify-content:flex-start"><button class="btn ghost" id="impb">استيراد</button><span id="impmsg" class="note"></span></div>
+</details>
+</div></main>
+
+<dialog id="dlg"><form class="dlg" id="frm"></form></dialog>
+
+<script>
+{
+/* ===== lookups (mirror the Access tables) ===== */
+const CATS={
+ rod:{n:'عيدان',one:'عود',en:'العيدان'},reel:{n:'مكن',one:'مكنة',en:'المكن'},
+ line:{n:'خيوط رئيسية',one:'خيط رئيسي',en:'الخيوط'},leader:{n:'ليدر',one:'ليدر',en:'الليدر'},
+ lure:{n:'جيجات وطُعوم',one:'طُعم',en:'الجيجات والطُعوم'},acc:{n:'سنانير وإكسسوارات',one:'إكسسوار',en:'السنانير والإكسسوارات'}};
+const ORDER=Object.keys(CATS);
+const STY=[['shore','كاستنج من الشط'],['pier','صيد من السقالة / الرصيف'],['boat','تسقيط / صيد قاع من المركب'],['reef','صيد الكسارات / الشعب'],['fastjig','فاست جيجنج'],['slowjig','سلو جيجنج'],['troll','الجر (ترولينج)'],['live','طُعم حي']];
+const SN=Object.fromEntries(STY);
+const BUILD=[['1','قطعة واحدة'],['2','2 بيس'],['3','3 بيس'],['4','4 بيس أو أكتر (ترافل)'],['tele','تلسكوب']];
+const BUILDN=Object.fromEntries(BUILD);
+const SEAT=[['spinning','سبننج'],['casting','بيت كاستنج'],['conv','كونفنشنال / جيجنج']];
+const REEL_T=[['spinning','سبننج'],['bait','بيت كاستر'],['conv','كونفنشنال / أوفرهيد'],['electric','كهربا']];
+const POWER=[['UL','خفيف جدًا (UL)'],['L','خفيف (L)'],['ML','خفيف متوسط (ML)'],['M','متوسط (M)'],['MH','متوسط تقيل (MH)'],['H','تقيل (H)'],['XH','تقيل جدًا (XH)']];
+const ACTION=[['XF','سريع جدًا (XF)'],['F','سريع (F)'],['MF','متوسط سريع (MF)'],['M','متوسط (M)'],['S','بطيء (S)']];
+const LINE_T=[['braid8','برايد PE ثماني (X8)'],['braid4','برايد PE رباعي (X4)'],['braid','برايد PE (تاني)'],['fused','فيوزد / سوبرلاين'],['mono','نايلون'],['fluoro','فلوروكربون'],['copoly','كوبوليمر'],['leadcore','ليد كور (رصاص)'],['wire','سلك']];
+const LEAD_T=[['fluoro','فلوروكربون'],['mono','نايلون'],['copoly','كوبوليمر'],['wire','سلك']];
+const isBraid=t=>['braid','braid4','braid8','fused'].includes(t);
+const LURE_T=[['metal','جيج معدن'],['slow','سلو جيج'],['popper','بوبر'],['stick','ستيك بيت'],['minnow','منو / بلج'],['soft','سيليكون'],['spoon','سبون (ملعقة)'],['sabiki','سابيكي (ريج سنانير صغيرة)'],['tenya','تنيا / إنتشيكو'],['other','تاني']];
+const ACC_T=[['hook','سنارة (سنّ)'],['assist','أسيست هوك'],['treble','سنارة تلاتية'],['split','حلقة سبليت رينج'],['solid','حلقة مصمتة (سوليد رينج)'],['swivel','فرخ (سويفل)'],['snap','كلبس / سناب'],['sinker','رصاص'],['bead','خرز ومستلزمات تركيب'],['rig','تركيبة جاهزة (ريج)'],['tool','أدوات (زرادية، مقص…)'],['other','تاني']];
+const ACCN=Object.fromEntries(ACC_T);
+const PRI=[['1','عالية'],['2','متوسطة'],['3','قليلة']];
+const L={};[SEAT,REEL_T,POWER,ACTION,LINE_T,LEAD_T,LURE_T].forEach(a=>a.forEach(([k,v])=>L[k]=L[k]||v));
+const RTN=Object.fromEntries(REEL_T),SEATN=Object.fromEntries(SEAT);
+const SEAT_OK={spinning:['spinning'],casting:['bait','conv'],conv:['conv','bait','electric']};
+
+const CAP=[['capPe','سعة الحلة: PE رقم','n',0,'من على المكنة'],['capPeLen','بطول','n',0,'متر'],['capMm','أو: نايلون قطره','n',0,'مم'],['capMmLen','بطول','n',0,'متر']];
+const F={
+ rod:[['seat','نوع العود','s',SEAT],['build','التركيب','s',BUILD],['len','الطول','n',0,'متر'],['power','الباور (Power)','s',POWER],['action','الأكشن (Action)','s',ACTION],['lineMin','الخيط من (Line)','n',0,'lb'],['lineMax','الخيط لحد','n',0,'lb'],['peMin','الخيط PE من','n'],['peMax','الخيط PE لحد','n'],['lureMin','الكاستنج ويت من (Casting weight)','n',0,'جرام'],['lureMax','الكاستنج ويت لحد','n',0,'جرام']],
+ reel:[['rtype','نوع المكنة','s',REEL_T],['size','المقاس','t',0,'مثلًا 5000'],['drag','أقصى دراج','n',0,'كجم'],['ratio','نسبة التروس','t',0,'مثلًا 6.2:1'],['weight','الوزن','n',0,'جرام'],['lineMin','الخيط المناسب من','n',0,'lb'],['lineMax','الخيط المناسب لحد','n',0,'lb'],['spools','الحلل','sp'],['serviceDate','آخر صيانة للمكنة','d']],
+ line:[['ltype','نوع الخيط','s',LINE_T],['pe','رقم PE','n',0,'لو برايد'],['lb','قوة الشد','n',0,'lb'],['dia','القطر','n',0,'مم'],['len','طول البكرة','n',0,'متر']],
+ leader:[['ltype','النوع','s',LEAD_T],['lb','قوة الشد','n',0,'lb'],['dia','القطر','n',0,'مم'],['len','الطول','n',0,'متر']],
+ lure:[['ltype','النوع','s',LURE_T],['wt','الوزن','n',0,'جرام'],['size','الطول','n',0,'سم'],['color','اللون','t']],
+ acc:[['atype','النوع','s',ACC_T],['size','المقاس','t',0,'مثلًا 3/0 أو #6 أو 50 جم']]
+};
+const NUMS=new Set(Object.values(F).flat().filter(f=>f[2]=='n').map(f=>f[0]).concat(['qty']));
+
+const $=s=>document.querySelector(s);
+const esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const has=v=>v!==null&&v!==undefined&&v!=='';
+const r1=v=>Math.round(v*10)/10;
+const kg=lb=>r1(lb*0.4536);
+const uid=()=>Date.now().toString(36)+Math.random().toString(36).slice(2,6);
+
+let items=[],wish=[],combos=[],trips=[],store=null,db=null,by={},S=[];
+const st={tsub:'trips',tripId:'',shop:'new',cat:'all',q:'',sq:'',smode:'mine',ncat:'reel',cand:null,trip:'shore',crod:'',sfilter:'all',citem:''};
+
+/* ===== migrate older records ===== */
+function norm(i){
+ i={...i};
+ if(i.cat=='line'&&i.role=='leader')i.cat='leader';
+ if(i.cat=='other')i.cat='acc';
+ if(i.cat=='rod'&&!i.seat&&i.rtype)i.seat=i.rtype;
+ if(i.ltype=='PE')i.ltype='braid';
+ if(i.cat=='reel'&&!Array.isArray(i.spools)){const sp={name:'الحلة الأصلية'};['capPe','capPeLen','capMm','capMmLen','lineId','lineLen'].forEach(k=>{if(has(i[k]))sp[k]=i[k];delete i[k]});i.spools=[sp]}
+ if(i.techs&&!i.styles){const m={shore:'shore',lrf:'shore',surf:'shore',popping:'shore',bottom:'boat',troll:'boat',fastjig:'fastjig',slowjig:'slowjig',eging:'shore'};i.styles=[...new Set(i.techs.map(t=>m[t]).filter(Boolean))]}
+ if(i.styles){const m2={drop:'boat',jig:['fastjig','slowjig'],sabiki:null};i.styles=[...new Set(i.styles.flatMap(t=>t in m2?(m2[t]||[]):[t]))]}
+ return i;
+}
+
+function mergeSpools(arr){
+ const sp=arr.filter(i=>i.cat=='spool');if(!sp.length)return arr;
+ const out=arr.filter(i=>i.cat!='spool').map(i=>i.cat=='reel'?{...i,spools:[...(i.spools||[])]}:i);
+ for(const x of sp){const r=out.find(i=>i.id==x.reelId);if(r)r.spools.push({name:x.name||'حلة احتياطي',capPe:x.capPe,capPeLen:x.capPeLen,capMm:x.capMm,capMmLen:x.capMmLen,lineId:x.lineId,lineLen:x.lineLen})}
+ return out;
+}
+/* ===== line math (assumptions) ===== */
+// PE ↔ lb ↔ diameter (mm) for X8/X4 braid, average of common Japanese brands
+const PET=[[0.2,4,0.074],[0.3,6,0.09],[0.4,8,0.104],[0.5,10,0.117],[0.6,12,0.128],[0.8,16,0.148],[1,20,0.165],[1.2,24,0.185],[1.5,30,0.205],[2,35,0.235],[2.5,40,0.26],[3,50,0.285],[4,60,0.33],[5,70,0.37],[6,80,0.405],[8,100,0.47],[10,130,0.52]];
+function tconv(x,a,b){if(!has(x))return null;x=+x;const t=PET;if(x<=t[0][a])return t[0][b]*x/t[0][a];
+ for(let i=1;i<t.length;i++)if(x<=t[i][a]){const p=t[i-1],q=t[i],f=(x-p[a])/(q[a]-p[a]);return p[b]+f*(q[b]-p[b])}
+ const z=t[t.length-1];return z[b]*x/z[a]}
+const pe2lb=pe=>Math.round(tconv(pe,0,1));
+const lb2pe=lb=>{const v=tconv(lb,1,0);return v<1?Math.round(v*10)/10:Math.round(v*4)/4};
+const pe2dia=pe=>Math.round(tconv(pe,0,2)*1000)/1000;
+const lbOf=l=>!l?null:has(l.lb)?+l.lb:(isBraid(l.ltype)&&has(l.pe)?pe2lb(l.pe):null);
+const peOf=l=>!l?null:has(l.pe)?+l.pe:(isBraid(l.ltype)&&has(l.lb)?lb2pe(l.lb):null);
+const lbEst=l=>!has(l.lb)&&has(l.pe);
+const diaOf=l=>has(l.dia)?+l.dia:(isBraid(l.ltype)&&has(peOf(l))?pe2dia(peOf(l)):null);
+// rod: if only PE range written, derive the lb range from it
+function rodX(r){if(!r||r.cat!='rod')return r;if(has(r.lineMin)||has(r.lineMax)||!(has(r.peMin)||has(r.peMax)))return r;
+ return{...r,lineMin:has(r.peMin)?pe2lb(r.peMin):null,lineMax:has(r.peMax)?pe2lb(r.peMax):null,_lbFromPe:true}}
+function capFor(c,l){
+ if(has(c.capPe)&&has(c.capPeLen)&&isBraid(l.ltype)&&has(peOf(l)))return c.capPeLen*c.capPe/peOf(l);
+ const d=diaOf(l);
+ if(has(c.capMm)&&has(c.capMmLen)&&d)return c.capMmLen*(c.capMm/d)**2;
+ if(has(c.capPe)&&has(c.capPeLen)&&d)return c.capPeLen*(pe2dia(c.capPe)/d)**2;
+ return null;
+}
+function rng(v,lo,hi,tol){
+ if(!has(lo)&&!has(hi))return null;
+ lo=has(lo)?+lo:0;hi=has(hi)?+hi:Infinity;
+ if(v>=lo&&v<=hi)return'ok';
+ if(v>=lo*(1-tol)&&v<=hi*(1+tol))return'warn';
+ return'bad';
+}
+const YD=0.9144,mY=m=>`${m}م (${Math.round(m/YD)} ياردة)`;
+const LENK=new Set(['len','lineLen','capPeLen','capMmLen']);
+const unitSel=(attr)=>`<select ${attr} style="width:auto;min-width:86px" aria-label="الوحدة"><option value="m">متر</option><option value="yd">ياردة</option></select>`;
+const today=()=>{const d=new Date();return`${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`};
+const monthsSince=ds=>{if(!ds)return null;const[y,m,d]=ds.split('-').map(Number);const n=new Date();return(n.getFullYear()-y)*12+(n.getMonth()+1-m)+((n.getDate()-d)/30)};
+const fmtDate=ds=>{if(!ds)return'';const[y,m,d]=ds.split('-').map(Number);return new Date(y,m-1,d).toLocaleDateString('ar-EG',{day:'numeric',month:'long',year:'numeric'})};
+const LINE_LIFE=l=>isBraid(l?.ltype)?12:6; // months: braid ~a year, nylon/fluoro ~6 months (assumption)
+function maint(){
+ const out=[];
+ for(const r of items.filter(i=>i.cat=='reel')){
+  const ms=monthsSince(r.serviceDate);
+  const used=trips.filter(t=>t.done&&(!r.serviceDate||t.date>=r.serviceDate)&&(t.setups||[]).some(x=>x.reelId==r.id)).length;
+  if(ms!==null&&ms>=12)out.push({id:r.id,kind:'service',t:`مكنة «${iname(r)}» آخر صيانة ليها من ${Math.floor(ms)} شهر`,why:'المعتاد صيانة (تنضيف وشحم) مرة في السنة، أو أقرب لو بتصطاد في ميه مالحة كتير.'});
+  else if(ms===null&&used>=3)out.push({id:r.id,kind:'service',t:`مكنة «${iname(r)}» نزلت ${used} رحلات ومفيش تاريخ صيانة متسجّل`,why:'سجّل آخر صيانة من «تعديل» أو دوس «عملت صيانة النهارده».'});
+  else if(used>=10)out.push({id:r.id,kind:'service',t:`مكنة «${iname(r)}» نزلت ${used} رحلات من آخر صيانة`,why:'غالبًا محتاجة تنضيف وشحم.'});
+  (r.spools||[]).forEach((sp,n)=>{const l=by[sp.lineId];const m=monthsSince(sp.lineDate);if(l&&m!==null&&m>=LINE_LIFE(l))out.push({id:r.id,kind:'line',t:`الخيط على ${(r.spools.length>1?spName(sp,n)+' في ':'')}«${iname(r)}» بقاله ${Math.floor(m)} شهر`,why:isBraid(l.ltype)?'البرايد بيبهت ويضعف: اقلبه (اللف من الناحية التانية) أو غيّره.':'النايلون والفلورو بيضعفوا من الشمس والملح: الأحسن تغيّره.'})});
+ }
+ return out;
+}
+const rtxt=(a,b,u)=>has(a)&&has(b)?`${a}–${b}${u}`:has(a)?`من ${a}${u}`:`لحد ${b}${u}`;
+const iname=i=>i?(i.name||CATS[i.cat]?.one||''):'';
+const spCap=(reel,sp)=>({...reel,cat:'reel',spools:null,capPe:sp.capPe,capPeLen:sp.capPeLen,capMm:sp.capMm,capMmLen:sp.capMmLen,lineId:sp.lineId,lineLen:sp.lineLen,_sp:sp.name});
+const spName=(sp,i)=>sp.name||('حلة '+(i+1));
+
+/* ===== compatibility engine ===== */
+function check(x,y){
+ let A=x,B=y;
+ if(ORDER.indexOf(A.cat)>ORDER.indexOf(B.cat))[A,B]=[B,A];
+ A=rodX(A);
+ const r=[],add=(l,m)=>r.push({l,m});
+ const k=A.cat+'-'+B.cat;
+ if(k=='rod-reel'){
+  if(A.seat&&B.rtype){
+   if(SEAT_OK[A.seat].includes(B.rtype))add('ok',`مكنة ${RTN[B.rtype]} تركب على عود ${SEATN[A.seat]}`);
+   else add('bad',`مكنة ${RTN[B.rtype]} مش بتركب على عود ${SEATN[A.seat]} (مكان المكنة والحلقات مختلفين)`);
+  }
+  if((has(A.lineMin)||has(A.lineMax))&&(has(B.lineMin)||has(B.lineMax))){
+   const lo=Math.max(+A.lineMin||0,+B.lineMin||0),hi=Math.min(has(A.lineMax)?+A.lineMax:1e9,has(B.lineMax)?+B.lineMax:1e9);
+   if(lo<=hi)add('ok',`فيه خيط يناسب الاتنين (${lo}–${hi<1e9?hi:'∞'}lb)`);
+   else add('bad',`العود معمول لخيط ${rtxt(A.lineMin,A.lineMax,'lb')} والمكنة لخيط ${rtxt(B.lineMin,B.lineMax,'lb')}: مفيش خيط مشترك`);
+  }
+  if(has(A.lineMax)&&has(B.drag)){
+   const need=kg(A.lineMax)*0.3;
+   if(B.drag<need*0.8)add('warn',`دراج المكنة ${B.drag} كجم ضعيف على العود ده (يحتاج حوالي ${r1(need)} كجم)`);
+   else add('ok',`دراج المكنة ${B.drag} كجم كفاية للعود`);
+  }
+ }
+ if(k=='rod-line'){
+  const lb=lbOf(B);
+  if(has(lb)&&!(A._lbFromPe&&isBraid(B.ltype))){
+   const s=rng(lb,A.lineMin,A.lineMax,0.25),hiA=+A.lineMax||1e9;
+   if(s)add(s,s=='ok'?`الخيط ${lb}lb جوه مدى العود (${rtxt(A.lineMin,A.lineMax,'lb')})`:`الخيط ${lb}lb${lbEst(B)?' تقريبًا':''} ${lb>hiA?'أتقل من':'أخف من'} مدى العود (${rtxt(A.lineMin,A.lineMax,'lb')})${lb>hiA?': لو شدّيت ممكن العود يتكسر قبل الخيط':': الخيط ممكن يتقطع قبل ما العود يشتغل'}`);
+  }
+  if(isBraid(B.ltype)&&has(peOf(B))){
+   const pe=peOf(B),est=!has(B.pe)?' (محسوب من الـlb)':'';
+   const s=rng(pe,A.peMin,A.peMax,0.25);
+   if(s)add(s,s=='ok'?`PE ${pe}${est} جوه مدى العود (PE ${rtxt(A.peMin,A.peMax,'')})`:`PE ${pe}${est} برّه مدى العود (PE ${rtxt(A.peMin,A.peMax,'')})`);
+  }
+ }
+ if(k=='rod-lure'&&has(B.wt)){
+  const s=rng(+B.wt,A.lureMin,A.lureMax,0.15),hi=+A.lureMax||1e9;
+  if(s)add(s,s=='ok'?`وزن ${B.wt}جم جوه الكاستنج ويت بتاع العود (${rtxt(A.lureMin,A.lureMax,'جم')})`:`وزن ${B.wt}جم ${B.wt>hi?'أتقل من الكاستنج ويت بتاع العود':'أخف من الكاستنج ويت بتاع العود'} (${rtxt(A.lureMin,A.lureMax,'جم')})${B.wt>hi?': خطر على العود':': مش هيشتغل كويس'}`);
+ }
+ if(k=='reel-line'){
+  const lb=lbOf(B);
+  if(has(lb)){
+   const s=rng(lb,A.lineMin,A.lineMax,0.25);
+   if(s)add(s,s=='ok'?`الخيط ${lb}lb مناسب للمكنة`:`الخيط ${lb}lb${lbEst(B)?' تقريبًا':''} برّه المدى المناسب للمكنة (${rtxt(A.lineMin,A.lineMax,'lb')})`);
+  }
+  const caps=A.spools?A.spools.map((sp,i)=>spCap(A,{...sp,name:spName(sp,i)})):[A];
+  const multi=caps.length>1&&!A._sp;
+  for(const c of caps){
+   const cap=capFor(c,B);if(!cap)continue;
+   const pre=multi?`${c._sp}: `:'';
+   const cc=Math.round(cap/10)*10,len=(c.lineId==B.id&&has(c.lineLen))?+c.lineLen:+B.len;
+   if(len&&len>cap*1.05)add('warn',`${pre}الحلة تشيل حوالي ${cc} متر بس من الخيط ده، والبكرة ${len} متر`);
+   else if(len&&len<cap*0.6)add('warn',`${pre}الحلة تشيل حوالي ${cc} متر والخيط ${len} متر بس: محتاج باكينج تحته`);
+   else add('ok',`${pre}الحلة تشيل حوالي ${cc} متر من الخيط ده${len?` (عندك ${len} متر)`:''}`);
+  }
+  if(A.rtype=='bait'&&isBraid(B.ltype)&&has(B.pe)&&B.pe<0.8)add('warn','PE رفيع جدًا على بيت كاستر: بيدخل بين اللفات ويعمل عُقد (بيرد نِست)');
+  if(A.rtype=='spinning'&&['wire','leadcore'].includes(B.ltype))add('bad',`خيط ${L[B.ltype]} مش بيتلف على مكنة سبننج: محتاج كونفنشنال`);
+  if(A.rtype=='spinning'&&B.ltype=='fluoro')add('warn','فلورو كخيط رئيسي على سبننج ناشف وبيلف على نفسه: الأنسب نايلون أو برايد');
+ }
+ if(k=='rod-line'&&['wire','leadcore'].includes(B.ltype)&&A.seat=='spinning')add('bad',`خيط ${L[B.ltype]} مش بيمشي على عود سبننج`);
+ if(k=='line-leader'){
+  const m=lbOf(A),l=lbOf(B);
+  if(has(m)&&has(l)){
+   if(l<m)add('ok',`ليدر ${l}lb أضعف من الخيط الرئيسي ${m}lb: لو حصل قطع يتقطع الليدر مش البرايد`);
+   else add('bad',`ليدر ${l}lb مش أضعف من الخيط الرئيسي ${m}lb (القاعدة: الليدر لازم يبقى أضعف من الخيط الرئيسي)`);
+  }
+ }
+ return r;
+}
+const worst=r=>r.some(z=>z.l=='bad')?'bad':r.some(z=>z.l=='warn')?'warn':'ok';
+const nW=r=>r.filter(z=>z.l=='warn').length;
+
+/* ===== setup engine: Core = Rod + Reel + Main Line, leader optional ===== */
+function overlap(a,b){const lo=Math.max(+a.lineMin||0,+b.lineMin||0),hi=Math.min(has(a.lineMax)?+a.lineMax:1e9,has(b.lineMax)?+b.lineMax:1e9);return lo||hi<1e9?`${lo||'?'}–${hi<1e9?hi:'?'}lb`:''}
+const needReel=rod0=>{const rod=rodX(rod0);return`مكنة ${rod.seat?SEAT_OK[rod.seat].map(t=>RTN[t]).join(' أو '):''}${has(rod.lineMin)||has(rod.lineMax)?` تشيل خيط ${rtxt(rod.lineMin,rod.lineMax,'lb')}`:''}`.trim()};
+const needRod=reel=>`عود ${reel.rtype?Object.keys(SEAT_OK).filter(s=>SEAT_OK[s].includes(reel.rtype)).map(s=>SEATN[s]).join(' أو '):''}${has(reel.lineMin)||has(reel.lineMax)?` لخيط ${rtxt(reel.lineMin,reel.lineMax,'lb')}`:''}`.trim();
+const needLine=(rod,reel)=>{const o=overlap(rodX(rod),reel);return`خيط رئيسي${o?' '+o:''}${has(rod.peMin)||has(rod.peMax)?` (PE ${rtxt(rod.peMin,rod.peMax,'')})`:''}`};
+function build(list){
+ const b=Object.fromEntries(list.map(i=>[i.id,i]));
+ const of=c=>list.filter(i=>i.cat==c);
+ const rods=of('rod'),reels=of('reel'),lines=of('line'),leaders=of('leader');
+ const out=[];
+ const mk=(rod,reel,sp,line,res,loaded)=>{
+  const ml=lbOf(line);
+  const ld=has(ml)?leaders.filter(x=>has(lbOf(x))&&lbOf(x)<ml).sort((a,c)=>lbOf(c)-lbOf(a))[0]:null;
+  const notes=[];
+  if(!loaded)notes.push({l:'info',m:`الخيط ده مش ملفوف على أي حلة للمكنة دي: لازم تلفه`});
+  if(!ld)notes.push({l:'info',m:leaders.length?'مفيش ليدر أضعف من الخيط ده (الليدر اختياري)':'مفيش ليدر (اختياري)'});
+  return{rod,reel,sp,line,leader:ld,st:'ready',res,notes,miss:[],lv:worst(res)};
+ };
+ for(const rod of rods){
+  const cr=reels.map(r=>({r,res:check(rod,r)})).filter(o=>worst(o.res)!='bad').sort((a,c)=>nW(a.res)-nW(c.res));
+  if(!cr.length){out.push({rod,st:'inc',miss:[{c:'reel',t:needReel(rod)}],res:[],notes:[]});continue}
+  for(const{r:reel,res:rr}of cr){
+   const sps=reel.spools||[];const opts=sps.map((sp,i)=>({sp:sps.length>1?{...sp,name:spName(sp,i)}:null,cap:spCap(reel,{...sp,name:spName(sp,i)}),line:b[sp.lineId]}));
+   const onReel=new Set();let got=0;
+   for(const o of opts){
+    if(!o.line||o.line.cat!='line')continue;
+    onReel.add(o.line.id);
+    const res=[...rr,...check(rod,o.line),...check(o.cap,o.line)];
+    if(worst(res)=='bad')continue;
+    out.push(mk(rod,reel,o.sp,o.line,res,true));got++;
+   }
+   for(const l of lines){
+    if(onReel.has(l.id))continue;
+    const res=[...rr,...check(rod,l),...check(reel,l)];
+    if(worst(res)=='bad')continue;
+    out.push(mk(rod,reel,null,l,res,false));got++;
+   }
+   if(!got)out.push({rod,reel,st:'inc',miss:[{c:'line',t:needLine(rod,reel)}],res:rr,notes:[]});
+  }
+ }
+ for(const reel of reels)if(!out.some(s=>s.reel===reel))out.push({reel,st:'inc',miss:[{c:'rod',t:needRod(reel)}],res:[],notes:[]});
+ return out;
+}
+const stylesOf=s=>s.saved?(s.saved.styles||[]):(s.rod?.styles||[]);
+
+/* ===== gaps (automatic) ===== */
+function gaps(){
+ const g=[];
+ const inc=S.filter(s=>s.st=='inc');
+ for(const s of inc)for(const m of s.miss){
+  const owner=s.rod||s.reel;
+  const hasReady=S.some(x=>x.st=='ready'&&(x.rod===owner||x.reel===owner));
+  if(hasReady&&s.rod)continue; // rod already has a ready setup with another reel
+  g.push({kind:'setup',t:m.t,c:m.c,why:`عشان ${s.rod?'عود':'مكنة'} «${iname(owner)}» يبقى له تركيبة كاملة`,styles:stylesOf(s),pri:(stylesOf(s).length?1:2)});
+ }
+ for(const [k,en] of STY){
+  const tagged=items.some(i=>(i.styles||[]).includes(k));
+  const ready=S.some(s=>s.st=='ready'&&stylesOf(s).includes(k));
+  const readyMine=combos.map(evalCombo).some(s=>s.st=='ready'&&s.lv!='bad'&&stylesOf(s).includes(k));
+  if(tagged&&!ready&&!readyMine)g.push({kind:'style',t:`تركيبة جاهزة لـ ${en}`,why:`عندك عدة متعلّمة على ${en} بس مفيش عود + مكنة + خيط كاملين ليها`,styles:[k],pri:1});
+ }
+ for(const i of items)if((i.cat=='lure'||i.cat=='acc')&&has(i.qty)&&+i.qty<=0)g.push({kind:'stock',t:`${iname(i)} خلص`,why:'المخزون صفر',styles:i.styles||[],pri:2});
+ const seen=new Set();
+ return g.filter(x=>{const k=x.t+'|'+x.why;if(seen.has(k))return false;seen.add(k);return true}).sort((a,b)=>a.pri-b.pri);
+}
+
+/* ===== storage ===== */
+/* ===== storage: one profile per name, kept in this browser ===== */
+const PK='fgm.profiles',CK='fgm.current';
+const keyOf=n=>'fgm.data.'+encodeURIComponent(String(n).trim().toLowerCase());
+let me='';
+function setStatus(t){const s=$('#status');s.hidden=!t;s.textContent=t||''}
+const lsGet=(k,d)=>{try{const v=localStorage.getItem(k);return v?JSON.parse(v):d}catch(e){return d}};
+const lsSet=(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v));return true}catch(e){setStatus('المتصفح مش قادر يحفظ (ممكن تكون فاتح في وضع التصفح الخفي). اقفله وافتح عادي.');return false}};
+function persistLocal(){if(me)lsSet(keyOf(me),{items,wish,combos,trips,saved:Date.now()})}
+function profiles(){return lsGet(PK,[])}
+function login(name){
+ name=String(name||'').trim();if(!name)return;
+ const ps=profiles();if(!ps.some(p=>p.toLowerCase()==name.toLowerCase()))ps.push(name);lsSet(PK,ps);lsSet(CK,name);me=name;
+ const d=lsGet(keyOf(name),{});items=mergeSpools((d.items||[]).map(norm));wish=d.wish||[];combos=(d.combos||[]).map(c=>c.styles?{...c,styles:norm({styles:c.styles}).styles}:c);trips=d.trips||[];
+ store='local';setStatus('');$('#who').hidden=false;$('#whoname').textContent=name;$('#nav').hidden=false;$('#hs').hidden=false;$('#bk').hidden=false;
+ route();
+}
+const alert0=m=>setStatus(m);
+function logout(){try{localStorage.removeItem(CK)}catch(e){}me='';items=[];wish=[];combos=[];trips=[];showLogin()}
+function showLogin(){
+ $('#who').hidden=true;$('#nav').hidden=true;$('#hs').hidden=true;$('#bk').hidden=true;setStatus('');
+ const ps=profiles();
+ $('#view').innerHTML=`<div class="card" style="max-width:520px;margin:10px auto;padding:22px">
+ <h2 style="margin:0 0 6px;font-size:26px">أهلًا بيك</h2>
+ <p class="note" style="margin-top:0">اكتب اسمك وادخل. عدتك بتتحفظ على الموبايل ده، باسمك.</p>
+ <form id="lgn" class="bar"><input class="grow" id="lgname" placeholder="اسمك" autocomplete="nickname" maxlength="40"><button class="btn">دخول</button></form>
+ ${ps.length?`<p class="note">أو ادخل باسم متسجّل على الجهاز ده:</p><div class="bar">${ps.map(p=>`<button class="chip" data-login="${esc(p)}">${esc(p)}</button>`).join('')}</div>`:''}
+ <div class="banner" style="margin-top:14px">جاي من موبايل تاني؟ <label class="btn ghost sm" style="display:inline-flex;align-items:center;cursor:pointer"><input type="file" id="upf0" accept=".json,application/json" hidden>رجّع عدتك من ملف النسخة الاحتياطية</label></div>
+ <p class="note">مفيش باسورد: أي حد ماسك الموبايل ده يقدر يدخل بالأسماء اللي عليه. ولو غيّرت الموبايل، خد نسخة احتياطية من تحت ورجّعها على الجديد.</p></div>`;
+}
+let base='';
+async function save(col,it){
+ const arr=col=='gear'?items:col=='wish'?wish:col=='trips'?trips:combos,i=arr.findIndex(x=>x.id==it.id);i<0?arr.push(it):arr[i]=it;persistLocal();renderAll();
+}
+async function del(col,id){
+ if(col=='gear')items=items.filter(x=>x.id!=id);else if(col=='wish')wish=wish.filter(x=>x.id!=id);else if(col=='trips')trips=trips.filter(x=>x.id!=id);else combos=combos.filter(x=>x.id!=id);persistLocal();renderAll();
+}
+/* ===== display helpers ===== */
+function specs(i){
+ const s=[],p=(c,v)=>c&&s.push(v);
+ if(i.cat=='rod'){p(i.seat,SEATN[i.seat]);p(i.build&&BUILDN[i.build],BUILDN[i.build]);p(has(i.len),i.len+'م');p(i.power,'باور '+i.power);p(i.action,'أكشن '+i.action);
+  p(has(i.lineMin)||has(i.lineMax),'خيط '+rtxt(i.lineMin,i.lineMax,'lb'));p(has(i.peMin)||has(i.peMax),'PE '+rtxt(i.peMin,i.peMax,''));{const x=rodX(i);p(x._lbFromPe,'≈ خيط '+rtxt(x.lineMin,x.lineMax,'lb'))}p(has(i.lureMin)||has(i.lureMax),'كاستنج ويت '+rtxt(i.lureMin,i.lureMax,'جم'))}
+ if(i.cat=='reel'){p(i.rtype,RTN[i.rtype]);p(i.size,'مقاس '+i.size);p(has(i.drag),'دراج '+i.drag+' كجم');p(i.ratio,i.ratio);p(has(i.weight),i.weight+'جم');p(has(i.lineMin)||has(i.lineMax),'خيط '+rtxt(i.lineMin,i.lineMax,'lb'));
+  const sps=i.spools||[];p(sps.length>1,sps.length+' حلل');
+  sps.forEach((sp,n)=>{const nm=sps.length>1?spName(sp,n)+': ':'';const c=[has(sp.capPe)&&has(sp.capPeLen)?`PE${sp.capPe} × ${mY(sp.capPeLen)}`:'',has(sp.capMm)&&has(sp.capMmLen)?`${sp.capMm}مم × ${mY(sp.capMmLen)}`:''].filter(Boolean).join(' / ');
+   p(c,nm+'سعة '+c);p(by[sp.lineId],nm+'عليها '+iname(by[sp.lineId])+(has(sp.lineLen)?` (${mY(sp.lineLen)})`:''))})}
+ if(i.cat=='line'||i.cat=='leader'){p(i.ltype,L[i.ltype]);const pe=peOf(i);p(has(pe),(has(i.pe)?'':'≈ ')+'PE '+pe);const lb=lbOf(i);p(has(lb),(lbEst(i)?'≈ ':'')+lb+'lb ('+kg(lb)+' كجم)');const dd=diaOf(i);p(has(dd),(has(i.dia)?'':'≈ ')+'قطر '+dd+' مم');p(has(i.len),mY(i.len))}
+ if(i.cat=='lure'){p(i.ltype,L[i.ltype]);p(has(i.wt),i.wt+'جم');p(has(i.size),i.size+'سم');p(i.color,i.color)}
+ if(i.cat=='acc'){p(i.atype,ACCN[i.atype]||i.atype);p(i.size,'مقاس '+i.size)}
+ return s;
+}
+const specHtml=i=>`<div class="specs">${specs(i).map(x=>`<span>${esc(x)}</span>`).join('')}</div>`;
+const tagHtml=i=>(i.styles||[]).length?`<div class="tags">${i.styles.filter(t=>SN[t]).map(t=>`<span>${esc(SN[t])}</span>`).join('')}</div>`:'';
+function maintHtml(r){
+ const a=[];if(r.serviceDate)a.push(`آخر صيانة: ${fmtDate(r.serviceDate)}`);
+ (r.spools||[]).forEach((sp,n)=>{if(sp.lineDate)a.push(`${r.spools.length>1?spName(sp,n)+': ':''}الخيط اتلف ${fmtDate(sp.lineDate)}`)});
+ const w=maint().filter(m=>m.id==r.id);
+ return(a.length?`<div class="note">${a.map(esc).join(' · ')}</div>`:'')+w.map(m=>`<div class="m warn">${esc(m.t)}</div>`).join('');
+}
+function card(i){
+ const stock=i.cat=='lure'||i.cat=='acc';
+ return`<article class="card"><div><h4>${esc(iname(i))}${i.sample?' <span class="note">(تجريبي)</span>':''}</h4><div class="sub">${esc(CATS[i.cat].en)}${i.brand?' · '+esc(i.brand):''}</div></div>
+ ${specHtml(i)}${tagHtml(i)}${i.notes?`<div class="note">${esc(i.notes)}</div>`:''}
+ ${i.cat=='reel'?maintHtml(i):''}
+ <div class="acts">${stock?`<span class="qty"><button class="btn ghost sm" data-q="${esc(i.id)}" data-d="-1" aria-label="أقل">−</button><b>${esc(has(i.qty)?i.qty:1)}</b><button class="btn ghost sm" data-q="${esc(i.id)}" data-d="1" aria-label="أكتر">+</button></span>`:(has(i.qty)&&+i.qty>1?`<span class="note qty">العدد ${esc(i.qty)}</span>`:'')}
+ ${i.cat=='reel'?`<button class="btn ghost sm" data-svc="${esc(i.id)}">عملت صيانة النهارده</button>`:''}<button class="btn ghost sm" data-edit="${esc(i.id)}">تعديل</button><button class="btn ghost sm" data-fit="${esc(i.id)}">التوافق</button><button class="btn ghost sm" data-del="${esc(i.id)}">مسح</button></div></article>`;
+}
+function evalCombo(c){
+ const rod=by[c.rodId],reel=by[c.reelId],line=by[c.lineId],leader=c.leaderId?by[c.leaderId]:null;
+ const miss=[];
+ if(!rod)miss.push({t:c.rodId?'العود اتمسح من العدة':'عود'});if(!reel)miss.push({t:c.reelId?'المكنة اتمسحت من العدة':'مكنة'});if(!line)miss.push({t:c.lineId?'الخيط اتمسح من العدة':'خيط رئيسي'});
+ const sps=reel?.spools||[];const si=line?sps.findIndex(sp=>sp.lineId==line.id):-1;
+ const sp=si>=0&&sps.length>1?{...sps[si],name:spName(sps[si],si)}:null;
+ const cap=si>=0?spCap(reel,{...sps[si],name:spName(sps[si],si)}):reel;
+ const res=[...(rod&&reel?check(rod,reel):[]),...(rod&&line?check(rod,line):[]),...(reel&&line?check(cap,line):[]),...(line&&leader?check(line,leader):[])];
+ const notes=[];if(reel&&line&&si<0)notes.push({l:'info',m:'الخيط ده مش ملفوف على أي حلة للمكنة دي: لازم تلفه'});
+ return{rod,reel,sp,line,leader,saved:c,st:miss.length?'inc':'ready',res,notes,miss,lv:worst(res)};
+}
+function setupCard(s,idx){
+ const P=(i,c)=>i?`<span>${esc(iname(i))}</span>`:'';
+ const miss=s.miss.map(m=>`<span class="miss">ناقص: ${esc(m.t)}</span>`).join('');
+ const parts=[P(s.rod),P(s.reel),s.sp?`<span>${esc(s.sp.name)}</span>`:'',P(s.line),s.leader?`<span>${esc('ليدر: '+iname(s.leader))}</span>`:''].filter(Boolean).join(' + ');
+ const msgs=[...s.res.filter(z=>z.l!='ok'),...s.notes];
+ const acts=s.saved?`<div class="acts"><button class="btn ghost sm" data-cedit="${esc(s.saved.id)}">تعديل</button><button class="btn ghost sm" data-cdel="${esc(s.saved.id)}">مسح</button></div>`:(s.st=='ready'&&s.rod&&s.reel?`<div class="acts"><button class="btn ghost sm" data-csave="${S.indexOf(s)}">احفظها كتركيبة ليّا</button></div>`:'');
+ return`<div class="card ${s.st=='ready'?s.lv:'bad'}"><div>${s.saved?`<h4 style="display:inline">${esc(s.saved.name)}</h4> `:''}<span class="badge ${s.st=='ready'?'b-ready':'b-inc'}">${s.st=='ready'?(s.lv=='bad'?'مش متوافقة':'جاهزة'):'ناقصة'}</span></div>
+ <div class="parts">${parts}${parts&&miss?' + ':''}${miss}</div>${tagHtml({styles:stylesOf(s)})}
+ ${msgs.map(z=>`<div class="m ${z.l}">${esc(z.m)}</div>`).join('')}${s.saved?.notes?`<div class="note">${esc(s.saved.notes)}</div>`:''}${acts}</div>`;
+}
+
+/* ===== views ===== */
+const VIEWS=[['dash','الرئيسية'],['gear','عدتي'],['setups','التركيبات'],['trip','الرحلات'],['shop','المشتريات']];
+const HIDDEN={compat:'gear',search:'',tripx:'trip'};
+$('#nav').innerHTML=VIEWS.map(([k,n])=>`<a href="#${k}" data-v="${k}">${n}</a>`).join('');
+
+function vDash(){
+ const G=gaps(),ready=S.filter(s=>s.st=='ready').length,inc=S.filter(s=>s.st=='inc').length;
+ if(!items.length)return`<div class="quick"><button class="btn" data-add="rod">+ سجّل عود</button><button class="btn" data-add="reel">+ سجّل مكنة</button><button class="btn" data-add="line">+ سجّل خيط</button><a class="btn ghost" href="#buy" style="display:flex;align-items:center;justify-content:center;text-decoration:none">قبل ما تشتري</a></div>${emptyHtml()}`;
+ const MC=combos.map(evalCombo);const cov=STY.map(([k,en])=>{const r=[...S,...MC].filter(s=>s.st=='ready'&&s.lv!='bad'&&stylesOf(s).includes(k)).length,n=S.filter(s=>s.st=='inc'&&stylesOf(s).includes(k)).length;return{k,en,r,n}});
+ const mx=Math.max(1,...cov.map(c=>c.r+c.n));
+ const topW=[...wish].filter(w=>!w.done).sort((a,b)=>(a.pri||2)-(b.pri||2))[0];
+ return`<div class="quick"><button class="btn" data-add="rod">+ سجّل عود</button><button class="btn" data-add="reel">+ سجّل مكنة</button><button class="btn" data-add="line">+ سجّل خيط</button><a class="btn ghost" href="#buy" style="display:flex;align-items:center;justify-content:center;text-decoration:none">قبل ما تشتري</a></div>
+ <div class="stats">
+ <a class="stat" href="#gear"><b>${items.length}</b>قطعة في العدة</a>
+ <a class="stat" href="#setups"><b>${ready}</b>تركيبة جاهزة</a>
+ <a class="stat" href="#setups"><b>${inc}</b>تركيبة ناقصة</a>
+ <a class="stat" href="#setups"><b>${combos.length}</b>تركيبة محفوظة</a>
+ <a class="stat hot" href="#gaps"><b>${G.length}</b>نواقص</a>
+ <a class="stat" href="#wishlist"><b>${wish.filter(w=>!w.done).length}</b>في قايمة الشراء</a></div>
+ ${backupNag()}
+ ${dashTrips()}
+ <h2 class="sec">العدة حسب النوع</h2>
+ <div class="bar">${ORDER.map(c=>`<button class="chip" data-gocat="${c}">${CATS[c].en}<b>${items.filter(i=>i.cat==c).length}</b></button>`).join('')}</div>
+ <h2 class="sec">طرق الصيد اللي تقدر تمارسها دلوقتي</h2>
+ <div class="cov">${cov.map(c=>`<div><span>${esc(c.en)}</span><i title="${c.r} جاهز، ${c.n} ناقص"><s style="width:${c.r/mx*100}%"></s><u style="width:${c.n/mx*100}%"></u></i><span class="note">${c.r?`${c.r} جاهز`:c.n?'ناقص':'مش متغطية'}${c.r&&c.n?` · ${c.n} ناقص`:''}</span></div>`).join('')}</div>
+ <p class="note">الأخضر تركيبات جاهزة والبرتقاني ناقصة، حسب طرق الصيد المتعلّمة على العيدان.</p>
+ ${G.length||topW?`<h2 class="sec">أهم حاجة تشتريها بعد كده</h2><ul class="res">${G.slice(0,3).map(g=>`<li class="bad"><b>${esc(g.t)}</b><div class="note">${esc(g.why)}</div></li>`).join('')}${topW?`<li class="warn"><b>${esc(topW.name)}</b> <span class="note">من قايمة الشراء · أولوية ${esc((PRI.find(p=>p[0]==String(topW.pri||2))||PRI[1])[1])}</span></li>`:''}</ul>`:''}`;
+}
+function emptyHtml(){
+ return`<div class="empty"><h2 style="margin-top:0;color:var(--ink)">لسه مفيش عدة متسجلة</h2><p>ابدأ بالعيدان والمكن والخيوط: دول اللي بتتعمل منهم التركيبة.</p>
+ ${ORDER.map(c=>`<button class="btn${c=='rod'?'':' ghost'}" data-add="${c}">+ ${CATS[c].one}</button>`).join('')}
+ <p style="margin-top:18px">عايز تجرّب الأول؟ <button class="btn ghost sm" id="sample">ضيف عدة تجريبية</button></p></div>`;
+}
+function vGear(){
+ if(!items.length)return`<div class="bar">${ORDER.map(c=>`<button class="btn${['rod','reel','line'].includes(c)?'':' ghost'} sm" data-add="${c}">+ ${CATS[c].one}</button>`).join('')}</div><div class="empty"><h2 style="margin-top:0;color:var(--ink)">عدتك فاضية</h2><p>هنا هتلاقي كل حاجة سجّلتها، متقسّمة: عيدان، مكن، خيوط، ليدر، طُعوم، إكسسوارات. ابدأ من الزراير اللي فوق.</p></div>`;
+ const counts={all:items.length};ORDER.forEach(c=>counts[c]=items.filter(i=>i.cat==c).length);
+ const list=items.filter(i=>(st.cat=='all'||i.cat==st.cat)&&matchQ(i,st.q)).sort((a,b)=>ORDER.indexOf(a.cat)-ORDER.indexOf(b.cat)||String(iname(a)).localeCompare(String(iname(b)),'ar'));
+ const grouped=ORDER.map(c=>{const l=list.filter(i=>i.cat==c);return l.length?`<h3>${CATS[c].en} <span class="note">${CATS[c].n} (${l.length})</span></h3><div class="grid">${l.map(card).join('')}</div>`:''}).join('');
+ return`<div class="bar">${['all',...ORDER].map(c=>`<button class="chip${st.cat==c?' on':''}" data-cat="${c}">${c=='all'?'الكل':CATS[c].en}<b>${counts[c]}</b></button>`).join('')}</div>
+ <div class="bar">${ORDER.map(c=>`<button class="btn${['rod','reel','line'].includes(c)?'':' ghost'} sm" data-add="${c}">+ ${CATS[c].one}</button>`).join('')}</div>
+ <div class="bar"><input class="grow" id="q" type="search" placeholder="فلتر سريع في القايمة دي" value="${esc(st.q)}"></div>
+ ${items.some(i=>i.sample)?`<div class="banner">فيه عدة تجريبية متعلّمة بـ«تجريبي». <button class="btn ghost sm" id="unsample">امسح التجريبي</button></div>`:''}
+ ${grouped||'<p class="note">مفيش نتايج.</p>'}`;
+}
+const REL={rod:['reel','line','lure'],reel:['rod','line'],line:['rod','reel','leader'],leader:['line'],lure:['rod'],acc:[]};
+function relResults(cand){
+ const rel=items.filter(x=>REL[cand.cat].includes(x.cat)&&x.id!=cand.id);
+ return{rel,res:rel.map(x=>({x,r:check(cand,x)})).filter(o=>o.r.length).map(o=>({...o,lv:worst(o.r)})).sort((a,b)=>({ok:0,warn:1,bad:2}[a.lv]-{ok:0,warn:1,bad:2}[b.lv]))};
+}
+const resList=res=>res.length?`<ul class="res">${res.map(o=>`<li class="${o.lv}"><b>${esc(iname(o.x))}</b> <span class="note">${esc(CATS[o.x.cat].en)}</span>${o.r.map(z=>`<div class="m ${z.l}">${esc(z.m)}</div>`).join('')}</li>`).join('')}</ul>`:'';
+const peTable=()=>`<details><summary>جدول تحويل البرايد: PE ↔ lb ↔ القطر</summary><p class="note">متوسط للبرايد الثماني والرباعي من الماركات المشهورة، وبيختلف شوية من ماركة للتانية. النظام بيستخدمه لوحده لما تدخّل رقم واحد بس.</p>
+ <div class="scroll"><table style="max-width:520px"><thead><tr><td><b>PE</b></td><td><b>lb</b></td><td><b>كجم</b></td><td><b>القطر (مم)</b></td></tr></thead><tbody>${PET.map(([p,l,d])=>`<tr><td>${p}</td><td>${l}</td><td>${kg(l)}</td><td>${d}</td></tr>`).join('')}</tbody></table></div></details>`;
+function vCompat(){
+ const pick=items.filter(i=>REL[i.cat].length);
+ if(!pick.length)return emptyHtml();
+ if(!st.citem||!by[st.citem])st.citem=pick[0].id;
+ const it=by[st.citem],{rel,res}=relResults(it);
+ const inSetups=S.filter(s=>[s.rod,s.reel,s.line,s.leader].includes(it));
+ return`<p><a href="#gear">← رجوع لعدتي</a></p><p class="lead">اختار أي قطعة وشوف هي متوافقة مع إيه من عدتك وليه. التوافق بيتحسب بين العود والمكنة، والمكنة والخيط، والعود والخيط، وكمان الليدر ووزن الطُعوم.</p>
+ <div class="bar"><select id="citem" class="grow">${ORDER.filter(c=>REL[c].length).map(c=>{const l=pick.filter(i=>i.cat==c);return l.length?`<optgroup label="${CATS[c].en}">${l.map(i=>`<option value="${esc(i.id)}"${i.id==st.citem?' selected':''}>${esc(iname(i))}</option>`).join('')}</optgroup>`:''}).join('')}</select></div>
+ <div class="card"><h3>${esc(iname(it))}</h3>${specHtml(it)}</div>
+ <h2 class="sec">متوافقة مع ${res.filter(o=>o.lv=='ok').length}، بملاحظات ${res.filter(o=>o.lv=='warn').length}، ومش متوافقة ${res.filter(o=>o.lv=='bad').length}</h2>
+ ${resList(res)||`<p class="note">${rel.length?'المواصفات مش كفاية للمقارنة: زوّد مدى الخيط والكاستنج ويت ورقم PE.':'مفيش قطع من النوع اللي يتقارن بيه.'}</p>`}
+ ${peTable()}
+ ${inSetups.length?`<h2 class="sec">داخلة في ${inSetups.length} تركيبة</h2><div class="grid">${inSetups.map(setupCard).join('')}</div>`:''}`;
+}
+function vSetups(){
+ const rods=items.filter(i=>i.cat=='rod');
+ if(!rods.length&&!items.some(i=>i.cat=='reel'))return`<div class="empty"><h2 style="margin-top:0;color:var(--ink)">لسه مفيش تركيبات</h2><p>التركيبة = عود + مكنة + خيط. أول ما تسجّلهم في «عدتي»، البرنامج هيطلعلك هنا لوحده كل التركيبات اللي تنفع، وتقدر تحفظ اللي يعجبك باسم (مثلًا «تسقيط من السقالة»).</p><button class="btn" data-add="rod">+ سجّل عود</button> <button class="btn ghost" data-add="reel">+ سجّل مكنة</button> <button class="btn ghost" data-add="line">+ سجّل خيط</button></div>`;
+ const mine=combos.map(evalCombo);
+ let list=S;
+ if(st.crod)list=list.filter(s=>s.rod?.id==st.crod||(!s.rod&&false));
+ if(st.sfilter!='all')list=list.filter(s=>s.st==st.sfilter);
+ const rod=by[st.crod];
+ let drill='';
+ if(rod){
+  const reels=items.filter(i=>i.cat=='reel').map(x=>({x,r:check(rod,x)})).filter(o=>o.r.length).map(o=>({...o,lv:worst(o.r)}));
+  const lines=items.filter(i=>i.cat=='line').map(x=>({x,r:check(rod,x)})).filter(o=>o.r.length).map(o=>({...o,lv:worst(o.r)}));
+  drill=`<div class="grid" style="margin-bottom:8px"><div><h3>المكن اللي تركب على العود ده</h3>${resList(reels)||'<p class="note">مفيش مكن تتقارن.</p>'}</div><div><h3>الخيوط المناسبة للعود</h3>${resList(lines)||'<p class="note">مفيش خيوط تتقارن.</p>'}</div></div>`;
+ }
+ const groups=st.crod?[rod].filter(Boolean):[...rods,null];
+ const grouped=groups.map(r=>{const l=list.filter(s=>r?s.rod===r:!s.rod).sort((a,b)=>(a.st=='ready'?0:1)-(b.st=='ready'?0:1)||nW(a.res)-nW(b.res));return l.length?`<h3>${r?esc(iname(r)):'مكن من غير عود'} <span class="note">(${l.length})</span></h3><div class="grid">${l.map(x=>setupCard(x)).join('')}</div>`:''}).join('');
+ return`<p class="lead">التركيبة الأساسية = عود + مكنة + خيط رئيسي، والليدر اختياري. <b>مفيش حاجة بتتحجز:</b> نفس العود أو المكنة بيظهر في كل التركيبات اللي ينفع فيها، وانت تحفظ اللي يعجبك باسم واستخدام.</p>
+ <h2 class="sec">تركيباتي المحفوظة</h2>
+ ${mine.length?`<div class="grid">${mine.map(x=>setupCard(x)).join('')}</div>`:'<p class="note">لسه محفظتش تركيبات. اعمل واحدة بإيدك، أو دوس «احفظها كتركيبة ليّا» على أي تركيبة تحت. مثلًا: «تسقيط من السقالة» بعود معيّن ومكنة 3500.</p>'}
+ <div class="row" style="justify-content:flex-start"><button class="btn" id="cnew">+ تركيبة جديدة بإيدي</button></div>
+ <h2 class="sec">كل التركيبات الممكنة من عدتك</h2>
+ <div class="bar"><select id="crod" class="grow"><option value="">كل العيدان</option>${rods.map(r=>`<option value="${esc(r.id)}"${r.id==st.crod?' selected':''}>${esc(iname(r))}</option>`).join('')}</select>
+ ${[['all','الكل'],['ready','جاهزة'],['inc','ناقصة']].map(([k,n])=>`<button class="chip${st.sfilter==k?' on':''}" data-sf="${k}">${n}<b>${(st.crod?S.filter(s=>s.rod?.id==st.crod):S).filter(s=>k=='all'||s.st==k).length}</b></button>`).join('')}</div>
+ ${drill}
+ ${grouped||'<p class="note">مفيش تركيبات بالفلتر ده.</p>'}`;
+}
+const BASICS=['زرادية / بنسة','مقص خيط','فوطة','ميه وأكل','كشاف (لو بالليل)','كاب وواقي شمس','شنطة إسعافات صغيرة','ثلاجة / شنطة للسمك'];
+const tsetups=t=>(t.setups||[]).map(x=>{const s=evalCombo(x);s.label=x.name||'';return s});
+function packList(t){
+ const g=[],seen=new Set(),add=(sec,id,txt,sub)=>{const k='g:'+id;if(seen.has(k))return;seen.add(k);g.push({sec,k,txt,sub})};
+ for(const s of tsetups(t)){
+  if(s.rod)add('عيدان ومكن وخيوط',s.rod.id,iname(s.rod),'عود');
+  if(s.reel)add('عيدان ومكن وخيوط',s.reel.id,iname(s.reel)+(s.sp?` (${s.sp.name})`:''),'مكنة');
+  if(s.line)add('عيدان ومكن وخيوط',s.line.id,iname(s.line),'خيط'+((s.notes||[]).some(n=>n.m.includes('لازم تلفه'))?': لازم يتلف على المكنة قبل الرحلة':''));
+  if(s.leader)add('عيدان ومكن وخيوط',s.leader.id,iname(s.leader),'ليدر');
+ }
+ const sty=t.styles||[];
+ for(const i of items.filter(i=>(i.cat=='lure'||i.cat=='acc')&&(i.styles||[]).some(x=>sty.includes(x))))add(i.cat=='lure'?'جيجات وطُعوم':'سنانير وإكسسوارات',i.id,iname(i),`عندك ${has(i.qty)?i.qty:1}`);
+ for(const id of t.extraIds||[]){const i=by[id];if(i)add(i.cat=='lure'?'جيجات وطُعوم':i.cat=='acc'?'سنانير وإكسسوارات':'عيدان ومكن وخيوط',i.id,iname(i),CATS[i.cat].one)}
+ for(const c of (t.custom??BASICS))g.push({sec:'حاجات تانية',k:'c:'+c,txt:c,custom:true});
+ return g;
+}
+function vTripHome(){
+ const tabs=[['trips',`رحلاتي (${trips.length})`],['style','إيه اللي ينفع لكل طريقة صيد']];
+ return`<div class="bar">${tabs.map(([k,n])=>`<button class="chip${st.tsub==k?' on':''}" data-tsub="${k}">${n}</button>`).join('')}</div>`+(st.tsub=='style'?vTrip():vTrips());
+}
+function vTrips(){
+ const up=trips.filter(t=>!t.done).sort((a,b)=>String(a.date).localeCompare(String(b.date)));
+ const past=trips.filter(t=>t.done).sort((a,b)=>String(b.date).localeCompare(String(a.date)));
+ const fish=past.reduce((n,t)=>n+(t.catch||[]).reduce((m,c)=>m+(+c.count||0),0),0);
+ const tc=t=>{const pl=packList(t),done=pl.filter(x=>(t.checked||{})[x.k]).length;const cn=(t.catch||[]).reduce((m,c)=>m+(+c.count||0),0);
+  return`<a class="card" href="#tripx" data-topen="${esc(t.id)}" style="text-decoration:none;color:inherit"><h4>${esc(t.name||'رحلة')}</h4><div class="sub">${esc(fmtDate(t.date))}</div>${tagHtml(t)}
+  <div class="note">${t.done?(cn?`طلّعت ${cn} سمكة`:'متسجّلش سمك')+((t.lost||[]).length?` · ضاع ${(t.lost||[]).reduce((m,l)=>m+(+l.qty||0),0)} حاجة`:''):`الشنطة: ${done} من ${pl.length} متجهّزة`}</div></a>`};
+ return`<p class="lead">اعمل رحلة واختار التركيبات اللي نازل بيها، والبرنامج يطلّعلك شنطة الرحلة تعلّم عليها وانت بتجهّز. ولما ترجع سجّل اللي طلع معاك واللي ضاع منك.</p>
+ <div class="row" style="justify-content:flex-start;margin-top:0"><button class="btn" id="tnew">+ رحلة جديدة</button></div>
+ <h2 class="sec">رحلات جاية</h2>${up.length?`<div class="grid">${up.map(tc).join('')}</div>`:'<p class="note">مفيش رحلات جاية.</p>'}
+ <h2 class="sec">سجل الرحلات${past.length?` <span class="note">(${past.length} رحلة · ${fish} سمكة)</span>`:''}</h2>${past.length?`<div class="grid">${past.map(tc).join('')}</div>${tripStats(past)}`:'<p class="note">لسه مفيش رحلات خلصت.</p>'}`;
+}
+function tripStats(past){
+ const by2={};
+ for(const t of past){const ss=t.setups||[];for(const c of t.catch||[]){const s=ss[+c.setup];if(!s)continue;const k=[s.rodId,s.reelId].join('|');by2[k]=by2[k]||{s,n:0,trips:new Set()};by2[k].n+=+c.count||0;by2[k].trips.add(t.id)}}
+ const arr=Object.values(by2).sort((a,b)=>b.n-a.n).slice(0,5);
+ if(!arr.length)return'';
+ const mx=arr[0].n||1;
+ return`<h3>أكتر تركيبات جابت سمك</h3><div class="cov">${arr.map(o=>`<div><span>${esc([iname(by[o.s.rodId]),iname(by[o.s.reelId])].filter(Boolean).join(' + ')||o.s.name)}</span><i><s style="width:${o.n/mx*100}%"></s></i><span class="note">${o.n} سمكة في ${o.trips.size} رحلة</span></div>`).join('')}</div>`;
+}
+function vTripX(){
+ const t=trips.find(x=>x.id==st.tripId);
+ if(!t)return`<p><a href="#trip">← رجوع للرحلات</a></p><p class="note">الرحلة دي مش موجودة.</p>`;
+ const pl=packList(t),ck=t.checked||{},done=pl.filter(x=>ck[x.k]).length;
+ const secs=[...new Set(pl.map(x=>x.sec))];
+ const ss=tsetups(t);
+ return`<p><a href="#trip">← رجوع للرحلات</a></p>
+ <h2 class="sec" style="margin-top:0">${esc(t.name||'رحلة')}</h2><div class="sub">${esc(fmtDate(t.date))}${t.done?' · خلصت':''}</div>${tagHtml(t)}
+ <div class="acts" style="margin:10px 0"><button class="btn ghost sm" data-tedit="${esc(t.id)}">تعديل الرحلة</button>${!t.done?`<button class="btn sm" data-tfinish="${esc(t.id)}">رجعت: سجّل اللي حصل</button>`:`<button class="btn ghost sm" data-tfinish="${esc(t.id)}">تعديل اللي حصل</button>`}<button class="btn ghost sm" data-tdel="${esc(t.id)}">مسح</button></div>
+ ${t.done?tripLogHtml(t):''}
+ <h2 class="sec">التركيبات (${ss.length})</h2>${ss.length?`<div class="grid">${ss.map(s=>`<div class="card ${s.st=='ready'?s.lv:'bad'}"><div class="parts">${[s.rod,s.reel,s.line,s.leader].filter(Boolean).map(x=>`<span>${esc(iname(x))}</span>`).join(' + ')}${s.miss.map(m=>`<span class="miss">${esc(m.t)}</span>`).join('')}</div>${s.label?`<div class="note">${esc(s.label)}</div>`:''}</div>`).join('')}</div>`:'<p class="note">مختارتش تركيبات. دوس «تعديل الرحلة».</p>'}
+ <h2 class="sec">شنطة الرحلة <span class="note">(${done} من ${pl.length})</span></h2>
+ <div class="cov" style="margin-bottom:10px"><div><span>متجهّز</span><i><s style="width:${pl.length?done/pl.length*100:0}%"></s></i><span class="note">${pl.length?Math.round(done/pl.length*100):0}%</span></div></div>
+ ${secs.map(sec=>`<h3>${esc(sec)}</h3><ul class="res">${pl.filter(x=>x.sec==sec).map(x=>`<li class="${ck[x.k]?'ok':''}"><label style="display:flex;gap:10px;align-items:center;cursor:pointer;min-height:32px"><input type="checkbox" data-pk="${esc(x.k)}"${ck[x.k]?' checked':''} style="width:22px;height:22px;min-height:0">${esc(x.txt)}${x.sub?` <span class="note">${esc(x.sub)}</span>`:''}</label>${x.custom?`<button class="btn ghost sm" data-prm="${esc(x.txt)}" style="margin-top:4px">شيل</button>`:''}</li>`).join('')}</ul>`).join('')}
+ <form id="padd" class="bar" style="margin-top:12px"><input class="grow" id="paddt" placeholder="زوّد حاجة للشنطة (مثلًا: رصاص 100جم)"><button class="btn ghost">زوّد</button></form>
+ <div class="bar"><select id="paddi" class="grow"><option value="">+ زوّد حاجة من عدتي…</option>${ORDER.map(c=>{const l=items.filter(i=>i.cat==c);return l.length?`<optgroup label="${CATS[c].en}">${l.map(i=>`<option value="${esc(i.id)}">${esc(iname(i))}</option>`).join('')}</optgroup>`:''}).join('')}</select></div>
+ <div class="row" style="justify-content:flex-start"><button class="btn ghost sm" id="punall">شيل كل العلامات</button></div>`;
+}
+function tripLogHtml(t){
+ const ss=t.setups||[];
+ return`<div class="card ok"><h4>اللي حصل في الرحلة</h4>
+ ${(t.catch||[]).length?`<ul class="res">${t.catch.map(c=>`<li><b>${esc(c.species||'سمك')}</b> × ${esc(c.count||1)}${c.weight?` <span class="note">${esc(c.weight)} كجم</span>`:''}${ss[+c.setup]?` <span class="note">بـ ${esc([iname(by[ss[+c.setup].rodId]),iname(by[ss[+c.setup].reelId])].filter(Boolean).join(' + '))}</span>`:''}</li>`).join('')}</ul>`:'<div class="note">متسجّلش سمك.</div>'}
+ ${(t.lost||[]).length?`<div class="m warn">ضاع: ${t.lost.map(l=>esc(`${iname(by[l.id])||'حاجة'} × ${l.qty}`)).join('، ')}</div>`:''}
+ ${t.log?`<div class="note">${esc(t.log)}</div>`:''}</div>`;
+}
+function backupNag(){
+ const last=lsGet('fgm.lastBackup.'+keyOf(me),'');const m=monthsSince(last);
+ if(items.length<3||(m!==null&&m<1))return'';
+ return`<div class="banner" style="margin-top:14px">${last?`آخر نسخة احتياطية من ${Math.floor(m*30)} يوم.`:'لسه ما عملتش نسخة احتياطية.'} عدتك محفوظة على الموبايل ده بس. <button class="btn sm" id="dl">احفظ نسخة دلوقتي</button> <span id="dlmsg" class="note"></span></div>`;
+}
+function dashTrips(){
+ const up=trips.filter(t=>!t.done).sort((a,b)=>String(a.date).localeCompare(String(b.date)))[0];
+ const M=maint();
+ return(up?`<h2 class="sec">الرحلة الجاية</h2><a class="card" href="#tripx" data-topen="${esc(up.id)}" style="text-decoration:none;color:inherit;max-width:520px"><h4>${esc(up.name||'رحلة')}</h4><div class="sub">${esc(fmtDate(up.date))}</div><div class="note">الشنطة: ${packList(up).filter(x=>(up.checked||{})[x.k]).length} من ${packList(up).length} متجهّزة</div></a>`:'')
+ +(M.length?`<h2 class="sec">محتاج صيانة</h2><ul class="res">${M.map(m=>`<li class="warn"><b>${esc(m.t)}</b><div class="note">${esc(m.why)}</div></li>`).join('')}</ul>`:'');
+}
+function openTrip(t){
+ fmode='trip';editing=t&&t.id?t:null;t=t||{date:today(),styles:[]};
+ const opts=[...combos.map(c=>({key:'c:'+c.id,name:c.name,rodId:c.rodId,reelId:c.reelId,lineId:c.lineId,leaderId:c.leaderId||'',styles:c.styles||[]})),
+  ...S.filter(s=>s.st=='ready'&&s.lv!='bad').map(s=>({key:'s:'+[s.rod.id,s.reel.id,s.line.id].join('|'),name:'',rodId:s.rod.id,reelId:s.reel.id,lineId:s.line.id,leaderId:s.leader?.id||'',styles:stylesOf(s)}))];
+ const chosen=new Set((t.setups||[]).map(x=>x.key));
+ const sty=new Set(t.styles||[]);
+ window.__topts=opts;
+ $('#frm').innerHTML=`<h2>${editing?'تعديل الرحلة':'رحلة جديدة'}</h2><div class="fields">
+ <label class="full">رايح فين؟<input name="name" value="${esc(t.name||'')}" placeholder="مثلًا: سقالة العجمي، مركب من الغردقة"></label>
+ <label>التاريخ<input name="date" type="date" value="${esc(t.date||'')}"></label><span></span>
+ <div class="full"><div style="font-size:14px;color:var(--mute);margin-bottom:6px">هتصطاد إيه؟</div><div class="techpick" id="t_sty">${STY.map(([k,en])=>`<label><input type="checkbox" value="${k}"${sty.has(k)?' checked':''}>${esc(en)}</label>`).join('')}</div></div>
+ <div class="full"><div style="font-size:14px;color:var(--mute);margin-bottom:6px">نازل بأنهي تركيبات؟ <span class="u">(المحفوظة الأول، وبعدها كل الجاهزة)</span></div>
+ <div id="t_opts" style="display:flex;flex-direction:column;gap:6px;max-height:280px;overflow:auto">${opts.length?opts.map((o,n)=>`<label style="flex-direction:row;align-items:center;gap:8px;color:var(--ink);border:1px solid var(--line);border-radius:10px;padding:8px 10px" data-osty="${esc((o.styles||[]).join(' '))}"><input type="checkbox" value="${n}" style="width:20px;height:20px;min-height:0"${chosen.has(o.key)?' checked':''}><span>${o.name?`<b>${esc(o.name)}</b>: `:''}${esc([iname(by[o.rodId]),iname(by[o.reelId]),iname(by[o.lineId])].filter(Boolean).join(' + '))}</span></label>`).join(''):'<span class="note">مفيش تركيبات جاهزة لسه. سجّل عود ومكنة وخيط الأول.</span>'}</div></div>
+ </div><p class="note">شنطة الرحلة هتتعمل لوحدها من التركيبات دي، ومن الطُعوم والإكسسوارات المتعلّمة على طرق الصيد اللي اخترتها، ومن الحاجات الأساسية. وتقدر تزوّد أو تشيل.</p>
+ <div class="row"><button type="button" class="btn ghost" id="cancel">إلغاء</button><button class="btn">حفظ</button></div>`;
+ $('#dlg').showModal();
+}
+function openFinish(t){
+ fmode='finish';editing=t;
+ const ss=t.setups||[];const lures=items.filter(i=>i.cat=='lure'||i.cat=='acc');
+ const crow=c=>`<div class="fields crow" style="border:1px solid var(--line);border-radius:12px;padding:10px;margin-bottom:8px"><label>السمكة<input data-c="species" value="${esc(c.species||'')}" placeholder="مثلًا: دنيس"></label><label>العدد<input data-c="count" type="number" inputmode="numeric" value="${esc(c.count??1)}"></label><label>الوزن الكلي <span class="u">(كجم، اختياري)</span><input data-c="weight" type="number" step="any" inputmode="decimal" value="${esc(c.weight??'')}"></label><label>بأنهي تركيبة<select data-c="setup"><option value="">—</option>${ss.map((x,n)=>`<option value="${n}"${String(c.setup)==String(n)?' selected':''}>${esc(x.name||[iname(by[x.rodId]),iname(by[x.reelId])].filter(Boolean).join(' + '))}</option>`).join('')}</select></label></div>`;
+ const lrow=l=>`<div class="fields lrow" style="border:1px dashed var(--line);border-radius:12px;padding:10px;margin-bottom:8px"><label>إيه اللي ضاع<select data-l="id"><option value="">—</option>${lures.map(i=>`<option value="${esc(i.id)}"${l.id==i.id?' selected':''}>${esc(iname(i))}</option>`).join('')}</select></label><label>كام<input data-l="qty" type="number" inputmode="numeric" value="${esc(l.qty??1)}"></label></div>`;
+ window.__crow=crow;window.__lrow=lrow;
+ $('#frm').innerHTML=`<h2>رجعت من «${esc(t.name||'الرحلة')}»</h2>
+ <h3>السمك اللي طلع</h3><div id="crows">${(t.catch||[]).map(crow).join('')}</div><button type="button" class="btn ghost sm" id="addc">+ سمكة</button>
+ <h3>حاجات ضاعت أو اتقطعت</h3><div id="lrows">${(t.lost||[]).map(lrow).join('')}</div><button type="button" class="btn ghost sm" id="addl">+ حاجة ضاعت</button>
+ <p class="note">اللي ضاع هيتخصم من المخزون في «عدتي»، ولو خلص هيطلع في النواقص.</p>
+ <label style="display:flex;flex-direction:column;gap:4px;font-size:14px;color:var(--mute);margin-top:10px">ملاحظات (الجو، الميه، الطُعم اللي اشتغل…)<textarea name="log">${esc(t.log||'')}</textarea></label>
+ <div class="row"><button type="button" class="btn ghost" id="cancel">إلغاء</button><button class="btn">حفظ</button></div>`;
+ $('#dlg').showModal();
+}
+function vTrip(){
+ const k=st.trip,inT=i=>(i.styles||[]).includes(k);
+ const list=S.filter(s=>stylesOf(s).includes(k));
+ const mine=combos.map(evalCombo).filter(s=>stylesOf(s).includes(k));
+ const ready=list.filter(s=>s.st=='ready'),inc=list.filter(s=>s.st=='inc');
+ const extras=items.filter(i=>(i.cat=='lure'||i.cat=='acc')&&inT(i));
+ const untagged=items.filter(i=>i.cat=='rod'&&!(i.styles||[]).length);
+ return`<p class="lead">نازل رحلة؟ اختار طريقة الصيد، وأنا أطلعلك التركيبات المناسبة الجاهزة والناقصة، والطُعوم والإكسسوارات اللي معاك ليها.</p>
+ <div class="bar">${STY.map(([s,en])=>`<button class="chip${k==s?' on':''}" data-trip="${s}">${en}<b>${S.filter(x=>x.st=='ready'&&stylesOf(x).includes(s)).length||''}</b></button>`).join('')}</div>
+ ${mine.length?`<h2 class="sec">تركيباتك المحفوظة لـ ${esc(SN[k])}</h2><div class="grid">${mine.map(x=>setupCard(x)).join('')}</div>`:''}
+ ${ready.length||!mine.length?`<h2 class="sec">${ready.length?`${ready.length} تركيبة ممكنة لـ ${esc(SN[k])}`:`مفيش تركيبة جاهزة لـ ${esc(SN[k])}`}</h2>`:''}
+ ${ready.length?`<div class="grid">${ready.map(setupCard).join('')}</div>`:''}
+ ${inc.length?`<h2 class="sec">تركيبات ناقصة</h2><div class="grid">${inc.map(setupCard).join('')}</div>`:''}
+ ${!list.length&&!mine.length?`<p class="note">مفيش عود متعلّم على ${esc(SN[k])}. ${items.some(i=>i.cat=='rod')?'علّم العيدان من «تعديل» ← «طرق الصيد».':''} لو مش عندك عود ليها، ده ناقص: عود يناسب ${esc(SN[k])}.</p>`:''}
+ <h2 class="sec">جيجات وطُعوم وإكسسوارات للرحلة</h2>
+ ${extras.length?`<div class="grid">${extras.map(card).join('')}</div>`:'<p class="note">مفيش طُعوم أو إكسسوارات متعلّمة على الطريقة دي.</p>'}
+ ${untagged.length?`<p class="note">فيه ${untagged.length} عود مش متعلّم على أي طريقة صيد، فمش بيظهر هنا: ${untagged.map(r=>esc(iname(r))).join('، ')}.</p>`:''}`;
+}
+/* search inside gear */
+function tokens(q){return q.toLowerCase().replace(/(\d)\s*(lb|m|م|متر|g|جم|جرام|kg|كجم)\b/g,'$1 $2').split(/\s+/).filter(Boolean)}
+function matchQ(i,q){
+ const tk=tokens(q);if(!tk.length)return true;
+ const txt=[iname(i),i.brand,i.notes,CATS[i.cat].en,CATS[i.cat].n,...specs(i),...(i.styles||[]).map(s=>SN[s])].join(' ').toLowerCase();
+ const nums=Object.entries(i).filter(([k,v])=>typeof v=='number'||(/^\d+(\.\d+)?$/.test(String(v))&&k!='created'&&k!='updated')).map(([k,v])=>+v);
+ if(i.cat=='line'||i.cat=='leader'){const lb=lbOf(i);if(has(lb))nums.push(lb)}
+ return tk.every(t=>{
+  if(['lb','m','م','متر','g','جم','جرام','kg','كجم'].includes(t))return true;
+  if(/^\d+(\.\d+)?$/.test(t))return nums.includes(+t)||txt.includes(t);
+  return txt.includes(t);
+ });
+}
+function vSearch(){
+ const modes='';
+ const q=st.sq.trim();
+ let body='';
+ if(q){
+  const styleHit=STY.find(([k,en])=>q.includes(en)||en.split(' ').some(w=>w.length>3&&q.includes(w)));
+  const hits=items.filter(i=>matchQ(i,q));
+  const ss=S.filter(s=>[s.rod,s.reel,s.line,s.leader].some(x=>x&&hits.includes(x))||(styleHit&&stylesOf(s).includes(styleHit[0])));
+  body=`<h2 class="sec">${hits.length} قطعة مطابقة</h2>
+  ${hits.map(i=>{const{res}=relResults(i);const ok=res.filter(o=>o.lv!='bad');return`<div class="card" style="margin-bottom:10px"><h4>${esc(iname(i))} <span class="note">${esc(CATS[i.cat].en)}</span></h4>${specHtml(i)}
+   ${REL[i.cat].length?`<div class="m info">متوافقة مع: ${ok.length?ok.map(o=>esc(iname(o.x))).join('، '):'ولا حاجة من عدتك'}</div>`:''}
+   <div class="acts"><button class="btn ghost sm" data-fit="${esc(i.id)}">تفاصيل التوافق</button></div></div>`}).join('')||'<p class="note">مفيش حاجة في عدتك بالمواصفات دي.</p>'}
+  ${ss.length?`<h2 class="sec">التركيبات اللي تقدر تعملها (${ss.filter(s=>s.st=='ready').length} جاهز، ${ss.filter(s=>s.st=='inc').length} ناقص)</h2><div class="grid">${ss.map(setupCard).join('')}</div>`:''}`;
+ }
+ return modes+`<p class="lead">دوّر في عدتك بالمواصفات، مثلًا: «عود 2.7»، «مكنة 5000»، «برايد 30lb»، أو «كاستنج». هيطلعلك المطابق، واللي متوافق معاه، والتركيبات اللي تتعمل بيه، والنواقص.</p>
+ <form id="sfrm" class="bar"><input class="grow" id="sq" type="search" placeholder="مثلًا: برايد 30lb" value="${esc(st.sq)}"><button class="btn">ابحث</button></form>${body}`;
+}
+/* new gear evaluation */
+function dupOf(c,i){
+ const close=(a,b,t)=>has(a)&&has(b)&&Math.abs(a-b)<=Math.max(a,b)*t;
+ return items.filter(x=>x.cat==c&&(
+  (i.name&&x.name&&String(x.name).trim().toLowerCase()==String(i.name).trim().toLowerCase())||
+  (c=='rod'&&x.power&&x.power==i.power&&x.seat==i.seat&&close(+x.len,+i.len,0.06))||
+  (c=='reel'&&x.rtype&&x.rtype==i.rtype&&x.size&&String(x.size)==String(i.size))||
+  ((c=='line'||c=='leader')&&x.ltype&&x.ltype==i.ltype&&close(lbOf(x),lbOf(i),0.1))||
+  (c=='lure'&&x.ltype&&x.ltype==i.ltype&&close(+x.wt,+i.wt,0.1))));
+}
+function vNew(){
+ const c=st.ncat,cand=st.cand&&st.cand.cat==c?st.cand:{};
+ return` <div class="bar">${ORDER.filter(x=>x!='acc').map(x=>`<button class="chip${c==x?' on':''}" data-ncat="${x}">${CATS[x].en}</button>`).join('')}</div>
+ <form id="nfrm" class="card">${fieldsHtml(c,cand,'n_')}<div class="row"><button type="button" class="btn ghost" id="nclear">مسح</button><button class="btn">قيّم</button></div></form>
+ <div id="nres">${st.cand&&st.cand.cat==c?evalHtml(st.cand):''}</div>`;
+}
+function evalHtml(cand){
+ const dups=dupOf(cand.cat,cand),{rel,res}=relResults(cand);
+ const nOk=res.filter(o=>o.lv=='ok').length,nWn=res.filter(o=>o.lv=='warn').length,nB=res.filter(o=>o.lv=='bad').length;
+ const before=S.filter(s=>s.st=='ready').length;
+ const after=build([...items,{...cand,id:'__cand'}]);
+ const newReady=after.filter(s=>s.st=='ready'&&[s.rod,s.reel,s.line].some(x=>x&&x.id=='__cand'));
+ const unblocked=new Set(newReady.map(s=>s.rod?.id).filter(id=>id&&!S.some(x=>x.st=='ready'&&x.rod?.id==id)));
+ let rec,cls;
+ if(dups.length){rec=`عندك حاجة شبهه (${dups.map(iname).join('، ')}). غالبًا مش محتاجه إلا لو عايز احتياطي.`;cls='v-dup'}
+ else if(unblocked.size){rec=`يستاهل: هيكمّل تركيبة لـ ${[...unblocked].map(id=>iname(by[id])).join('، ')} مكانش جاهز.`;cls='v-ok'}
+ else if(newReady.length){rec=`متوافق وهيعمل ${newReady.length} تركيبة، بس عندك تركيبات جاهزة للعيدان دي أصلًا.`;cls='v-ok'}
+ else if(['lure','leader'].includes(cand.cat)&&(nOk||nWn)){rec='متوافق مع عدتك.';cls=nWn&&!nOk?'v-warn':'v-ok'}
+ else if(!rel.length){rec='مفيش عدة أقارن بيها لسه.';cls='v-warn'}
+ else if(!res.length){rec='المواصفات مش كفاية للحكم: زوّد الأرقام.';cls='v-warn'}
+ else if(nOk||nWn){rec='ينفع مع بعض عدتك بس مش هيكمّل تركيبة.';cls='v-warn'}
+ else{rec='مش مناسب لأي حاجة عندك.';cls='v-bad'}
+ const capT=cand.cat=='reel'?(cand.spools||[]).map((sp,i)=>[has(sp.capPe)&&has(sp.capPeLen)?`PE${sp.capPe} × ${sp.capPeLen}م`:'',has(sp.capMm)&&has(sp.capMmLen)?`${sp.capMm}مم × ${sp.capMmLen}م`:''].filter(Boolean).join(' / ')).filter(Boolean).map((t,i,a)=>(a.length>1?`حلة ${i+1}: `:'')+t).join('، '):'';
+ const row=(a,b)=>b?`<tr><th>${a}</th><td>${b}</td></tr>`:'';
+ return`<div class="verdict ${cls}">${esc(rec)}</div>
+ <table>${row('اسم المنتج',esc(cand.name||'—'))}${row('الماركة',esc(cand.brand||'—'))}${row('المواصفات',esc(specs(cand).join(' · ')||'—'))}
+ ${row('المقاس والوزن',esc([cand.size?'مقاس '+cand.size:'',has(cand.len)&&cand.cat=='rod'?cand.len+'م':'',has(cand.weight)?cand.weight+'جم':'',has(cand.wt)?cand.wt+'جم':''].filter(Boolean).join('، ')))}
+ ${row('سعة الخيط',esc(capT))}
+ ${row('التوافق',esc(res.length?`متوافق مع ${nOk}، بملاحظات ${nWn}، مش متوافق ${nB}`:'مش قادر أحكم'))}
+ ${row('عندك زيه؟',esc(dups.length?'عندك شبهه: '+dups.map(iname).join('، '):'مش عندك زيه'))}
+ ${row('التوصية',esc(rec))}</table>
+ <div class="row"><button class="btn ghost" id="n2wish">ضيف لقايمة الشراء</button><button class="btn" id="n2inv">اشتريته: ضيف للعدة</button></div>
+ ${res.length?`<h2 class="sec">تفاصيل التوافق</h2>${resList(res)}`:''}`;
+}
+/* gaps & wishlist */
+function vShop(){
+ const G=gaps(),nw=wish.filter(w=>!w.done).length;
+ const tabs=[['new','قبل ما تشتري'],['gaps',`النواقص (${G.length})`],['wish',`قايمة الشراء (${nw})`]];
+ const help={new:'شايف حاجة عايز تشتريها؟ دخّل مواصفاتها هنا، والبرنامج يقولك تنفع مع عدتك ولا لأ، وهل عندك زيها. ولو عجبتك تحطها في قايمة الشرا.',gaps:'الحاجات اللي البرنامج لاحظ إنها ناقصاك عشان تكمّل تركيبة، أو طُعم مخزونه خلص. بتطلع لوحدها من غير ما تكتب حاجة.',wish:'الحاجات اللي ناوي تشتريها، بأولوياتها. لما تشتري حاجة منهم دوس «اشتريتها» وتتنقل لعدتك.'};
+ return`<div class="bar">${tabs.map(([k,n])=>`<button class="chip${st.shop==k?' on':''}" data-shop="${k}">${n}</button>`).join('')}</div><p class="banner">${help[st.shop]}</p>`+(st.shop=='new'?vNew():st.shop=='gaps'?vGapsOnly(G):vWish());
+}
+function vGapsOnly(G){
+ return`${G.length?`<ul class="res">${G.map(g=>`<li class="${g.pri==1?'bad':'warn'}"><b>${esc(g.t)}</b> <span class="note">أولوية ${g.pri==1?'عالية':'متوسطة'}</span><div class="note">${esc(g.why)}</div>${tagHtml(g)}<div class="acts"><button class="btn ghost sm" data-g2w="${esc(g.t)}" data-gc="${esc(g.c||'')}">انقلها لقايمة الشراء</button></div></li>`).join('')}</ul>`:'<p class="note">مفيش نواقص: كل عود ومكنة ليهم تركيبة كاملة.</p>'}
+ <p class="note">النواقص بيكتشفها البرنامج لوحده من التركيبات الناقصة، وطرق الصيد اللي ملهاش تركيبة جاهزة، والطُعوم اللي مخزونها خلص. مش بيخترع منتجات: بيقولك المواصفات اللي محتاجها بس.</p>`;
+}
+function vWish(){
+ const W=[...wish].sort((a,b)=>(a.done?1:0)-(b.done?1:0)||(a.pri||2)-(b.pri||2));
+ return`<div class="row" style="justify-content:flex-start;margin-top:0"><button class="btn" id="wadd">+ ضيف لقايمة الشراء</button></div>
+ ${W.length?`<ul class="res" style="margin-top:12px">${W.map(w=>`<li class="${w.done?'ok':w.pri==1?'bad':'warn'}"><b>${esc(w.name)}</b> <span class="note">${w.cat&&CATS[w.cat]?esc(CATS[w.cat].en)+' · ':''}أولوية ${esc((PRI.find(p=>p[0]==String(w.pri||2))||PRI[1])[1])}${w.done?' · اتشترت':''}</span>
+  ${w.cat&&CATS[w.cat]?specHtml(w):''}${w.notes?`<div class="note">${esc(w.notes)}</div>`:''}
+  <div class="acts">${!w.done&&w.cat&&CATS[w.cat]?`<button class="btn ghost sm" data-wbuy="${esc(w.id)}">اشتريتها: ضيف للعدة</button>`:''}<button class="btn ghost sm" data-wedit="${esc(w.id)}">تعديل</button><button class="btn ghost sm" data-wdel="${esc(w.id)}">مسح</button></div></li>`).join('')}</ul>`:'<p class="note">قايمة الشراء فاضية.</p>'}`;
+}
+function vGaps(){
+ const G=gaps(),W=[...wish].sort((a,b)=>(a.done?1:0)-(b.done?1:0)||(a.pri||2)-(b.pri||2));
+ return`<div class="stats"><div class="stat hot"><b>${G.length}</b>نواقص اكتشفها النظام</div><div class="stat"><b>${W.filter(w=>!w.done).length}</b>في قايمة الشراء</div></div>
+ <h2 class="sec">النواقص التلقائية</h2>
+ ${G.length?`<ul class="res">${G.map(g=>`<li class="${g.pri==1?'bad':'warn'}"><b>${esc(g.t)}</b> <span class="note">أولوية ${g.pri==1?'عالية':'متوسطة'}</span><div class="note">${esc(g.why)}</div>${tagHtml(g)}<div class="acts"><button class="btn ghost sm" data-g2w="${esc(g.t)}" data-gc="${esc(g.c||'')}">انقلها لقايمة الشراء</button></div></li>`).join('')}</ul>`:'<p class="note">مفيش نواقص: كل عود ومكنة ليهم تركيبة كاملة.</p>'}
+ <p class="note">النواقص بتطلع من التركيبات الناقصة، وطرق الصيد اللي عندك ليها عدة متعلّمة من غير تركيبة جاهزة، والطُعوم اللي مخزونها خلص. النظام مش بيخترع منتجات: بيقولك المواصفات اللي محتاجها بس.</p>
+ <h2 class="sec">قايمة الشراء</h2>
+ <div class="row" style="justify-content:flex-start;margin-top:0"><button class="btn" id="wadd">+ ضيف لقايمة الشراء</button></div>
+ ${W.length?`<ul class="res" style="margin-top:12px">${W.map(w=>`<li class="${w.done?'ok':w.pri==1?'bad':'warn'}"><b>${esc(w.name)}</b> <span class="note">${w.cat&&CATS[w.cat]?esc(CATS[w.cat].en)+' · ':''}أولوية ${esc((PRI.find(p=>p[0]==String(w.pri||2))||PRI[1])[1])}${w.done?' · اتشترت':''}</span>
+  ${w.cat&&CATS[w.cat]?specHtml(w):''}${w.notes?`<div class="note">${esc(w.notes)}</div>`:''}
+  <div class="acts">${!w.done&&w.cat&&CATS[w.cat]?`<button class="btn ghost sm" data-wbuy="${esc(w.id)}">اشتريتها: ضيف للعدة</button>`:''}<button class="btn ghost sm" data-wedit="${esc(w.id)}">تعديل</button><button class="btn ghost sm" data-wdel="${esc(w.id)}">مسح</button></div></li>`).join('')}</ul>`:'<p class="note">قايمة الشراء فاضية.</p>'}`;
+}
+
+/* ===== forms ===== */
+function fieldsHtml(c,it,pre){
+ const f=(k,l,t,o,u)=>{
+  const val=it[k]??'',id=pre+k;let inp;
+  if(t=='s')inp=`<select id="${id}" name="${k}"><option value="">—</option>${o.map(([a,b])=>`<option value="${a}"${String(val)==a?' selected':''}>${esc(b)}</option>`).join('')}</select>`;
+  else if(t=='r'){const l=items.filter(x=>x.cat==o);inp=`<select id="${id}" name="${k}"><option value="">${l.length?'—':'(مفيش '+esc(CATS[o].n)+' متسجلة)'}</option>${l.map(x=>`<option value="${esc(x.id)}"${val==x.id?' selected':''}>${esc(iname(x))}</option>`).join('')}</select>`}
+  else if(t=='sp')return`<div class="full"><div style="font-size:14px;color:var(--mute);margin-bottom:6px">الحلل: افتح المكنة وشوف جاية بكام حلة، وسعة كل واحدة مكتوبة عليها</div><div id="${pre}sps">${(Array.isArray(val)&&val.length?val:[{name:'الحلة الأصلية'}]).map((sp,n)=>spRow(sp,n,pre)).join('')}</div><button type="button" class="btn ghost sm" data-addsp="${pre}">+ حلة تانية</button></div>`;
+  else if(t=='d')inp=`<input id="${id}" name="${k}" type="date" value="${esc(val)}">`;
+  else if(t=='ta')inp=`<textarea id="${id}" name="${k}">${esc(val)}</textarea>`;
+  else if(t=='n'&&LENK.has(k)&&c!='rod')inp=`<span style="display:flex;gap:6px"><input id="${id}" name="${k}" type="number" step="any" inputmode="decimal" value="${esc(val)}">${unitSel(`name="${k}__u"`)}</span>`,u=0;
+  else inp=`<input id="${id}" name="${k}" ${t=='n'?'type="number" step="any" inputmode="decimal"':'type="text"'} value="${esc(val)}">`;
+  return`<label class="${t=='ta'||k=='name'||t=='full'?'full':''}">${esc(l)}${u?` <span class="u">(${esc(u)})</span>`:''}${inp}</label>`;
+ };
+ const sty=new Set(it.styles||[]);
+ const showSty=!['line','leader'].includes(c);
+ const adv=ADV[c]||[];
+ const main=F[c].filter(x=>!adv.includes(x[0])),extra=F[c].filter(x=>adv.includes(x[0]));
+ const stock=c=='lure'||c=='acc';
+ const styHtml=showSty?`<div class="full"><div style="font-size:14px;color:var(--mute);margin:6px 0">بيستخدم في (طرق الصيد)</div>
+ <div class="techpick" id="${pre}sty">${STY.map(([k,en])=>`<label><input type="checkbox" value="${k}"${sty.has(k)?' checked':''}>${esc(en)}</label>`).join('')}</div></div>`:'';
+ return`<div class="fields"><div class="full photo bar" style="margin:0"><label class="btn sm"><input type="file" accept="image/*" capture="environment" data-photo="${pre}" hidden>صوّر المواصفات</label><label class="btn ghost sm"><input type="file" accept="image/*" data-photo="${pre}" hidden>من الصور</label><span class="note" id="${pre}pst">صوّر الكلام المكتوب على ${c=='rod'?'العود':c=='reel'?'المكنة أو علبتها':c=='line'||c=='leader'?'بكرة الخيط أو علبتها':'العلبة'}، والخانات تتملي لوحدها.</span></div>${f('name','الاسم / الموديل','t')}${f('brand','الماركة','t')}
+ ${main.map(x=>f(...x)).join('')}
+ ${['line','leader','rod'].includes(c)?`<div class="full note" id="${pre}hint" style="color:var(--sea);font-weight:500"></div>`:''}
+ ${pre=='f_'&&stock?f('qty','العدد اللي عندك','n'):''}
+ ${pre=='f_'?`<details class="more"${extra.some(x=>has(it[x[0]]))||(it.styles||[]).length||it.notes?' open':''}><summary>تفاصيل إضافية (اختياري)</summary><div class="fields">
+ ${extra.map(x=>f(...x)).join('')}${!stock?f('qty','العدد','n'):''}${styHtml}${f('notes','ملاحظات','ta')}</div></details>`:extra.map(x=>f(...x)).join('')+styHtml}</div>`;
+}
+const ADV={rod:[],reel:['ratio','weight','serviceDate'],line:['dia'],leader:['dia','len'],lure:['size','color'],acc:[]};
+function spRow(sp,n,pre){
+ const lines=items.filter(x=>x.cat=='line');
+ const f=(k,l,u,t)=>LENK.has(k)?`<label>${l}<span style="display:flex;gap:6px"><input data-k="${k}" type="number" step="any" inputmode="decimal" value="${esc(sp[k]??'')}">${unitSel(`data-uf="${k}"`)}</span></label>`:`<label>${l}${u?` <span class="u">(${u})</span>`:''}<input data-k="${k}" ${t?'type="text"':'type="number" step="any" inputmode="decimal"'} value="${esc(sp[k]??'')}"></label>`;
+ return`<fieldset class="sprow fields" style="border:1px solid var(--line);border-radius:12px;padding:10px;margin:0 0 10px">
+ ${f('name','اسم الحلة','',1)}<label style="justify-content:flex-end"><button type="button" class="btn ghost sm" data-rmsp="1">شيل الحلة دي</button></label>
+ ${f('capPe','السعة: PE رقم','مكتوبة على الحلة')}${f('capPeLen','بطول','متر')}${f('capMm','أو: نايلون قطره','مم')}${f('capMmLen','بطول','متر')}
+ ${pre=='f_'?`<label>الخيط الملفوف عليها<select data-k="lineId"><option value="">${lines.length?'— فاضية —':'(سجّل الخيوط الأول)'}</option>${lines.map(x=>`<option value="${esc(x.id)}"${sp.lineId==x.id?' selected':''}>${esc(iname(x))}</option>`).join('')}</select></label>${f('lineLen','طول الخيط عليها','متر')}<label>اتلف إمتى؟<input data-k="lineDate" type="date" value="${esc(sp.lineDate||'')}"></label>`:''}</fieldset>`;
+}
+let sampleNS=null;
+(async()=>{try{sampleNS=window.claude?.use?await window.claude.use('sample'):null;const l=sampleNS?await sampleNS.limits?.():null;document.documentElement.classList.toggle('canphoto',!!(l&&l.images))}catch(e){}})();
+async function shrink(file){
+ const img=await createImageBitmap(file).catch(()=>null);if(!img)return file;
+ const k=Math.min(1,1600/Math.max(img.width,img.height)),c=document.createElement('canvas');c.width=Math.round(img.width*k);c.height=Math.round(img.height*k);
+ c.getContext('2d').drawImage(img,0,0,c.width,c.height);return await new Promise(r=>c.toBlob(b=>r(b||file),'image/jpeg',0.85));
+}
+async function readPhoto(file,pre){
+ const root=pre=='f_'?$('#frm'):$('#nfrm');if(!root||!file||!sampleNS)return;
+ const c=pre=='f_'?$('#frm').dataset.cat:st.ncat;
+ const stt=document.getElementById(pre+'pst');stt.textContent='بقرا الصورة…';
+ const keys=F[c].filter(f=>!['spools','lineId','serviceDate'].includes(f[0]));
+ const spec=keys.map(([k,l,t,o,u])=>`- ${k}: ${l}${u?' ('+u+')':''}${t=='s'?' — one of: '+o.map(x=>x[0]+' = '+x[1]).join(' | '):t=='n'?' — number':' — text'}`).join('\n');
+ const prompt=`You read photos of fishing tackle labels: text printed on a rod blank, a reel or its box or spool, a line spool or box, a lure package. The item is a ${CATS[c].one} (${c}).
+Extract only values that are clearly printed. Conversions: yards to meters (×0.9144), feet+inches to meters, oz to grams (×28.35); line strength in kg to lb (×2.2046) only if no lb is printed.
+Rods: "Lure 10-40g" -> lureMin 10, lureMax 40; "Line 8-16lb" -> lineMin 8, lineMax 16; "PE 0.6-1.5" -> peMin/peMax; length like 9'0" -> 2.74. Power words: Ultra Light=UL, Light=L, Medium Light=ML, Medium=M, Medium Heavy=MH, Heavy=H, Extra Heavy=XH. Action: Extra Fast=XF, Fast=F, Moderate Fast=MF, Moderate/Regular=M, Slow=S.
+Lines: "PE 1.5" or "#1.5" -> pe 1.5; "X8"/"8 braid" -> ltype braid8; "X4" -> braid4; nylon -> mono.
+Reels: capacity like "PE 1.5-200m" or "0.30mm-150m" or "12lb-120yd" -> spools: [{capPe, capPeLen} or {capMm, capMmLen}] in meters; recommended line "Mono 8-14lb" -> lineMin/lineMax; Max drag in kg -> drag; gear ratio -> ratio; weight g -> weight.
+Return ONLY one JSON object with any of these keys, omitting anything not visible:
+- name: model name
+- brand: maker
+${spec}${c=='reel'?'\n- spools: array of {capPe, capPeLen, capMm, capMmLen}':''}
+- notes: one short line in Egyptian Arabic with other useful printed info (optional)`;
+ try{
+  const blob=await shrink(file);
+  let v;
+  if(sampleNS.json)v=await sampleNS.json(prompt,{images:[blob]});
+  else{const r=await sampleNS(prompt,{images:[blob]});const m=String(r.text||'').match(/\{[\s\S]*\}/);v=m?JSON.parse(m[0]):{}}
+  if(!v||typeof v!='object')throw{code:'empty'};
+  let n=0;const mark=el=>{el.classList.add('filled');n++};
+  for(const [k,val] of Object.entries(v)){
+   if(val===null||val===''||k=='spools')continue;
+   if(k=='notes'){const ta=root.querySelector('[name=notes]');if(ta&&!ta.value.includes(String(val))){ta.value=(ta.value?ta.value+'\n':'')+String(val);mark(ta)}continue}
+   const el=root.querySelector(`[name="${k}"]`);if(!el||el.name.endsWith('__u'))continue;
+   if(el.tagName=='SELECT'){if([...el.options].some(o=>o.value==String(val))){el.value=String(val);mark(el)}}
+   else{el.value=String(val);mark(el);const u=root.querySelector(`[name="${k}__u"]`);if(u)u.value='m'}
+  }
+  if(Array.isArray(v.spools)&&c=='reel'&&pre=='f_'){
+   const w=document.getElementById(pre+'sps');
+   v.spools.forEach((sp,i)=>{let rows=w.querySelectorAll('.sprow');if(!rows[i]){w.insertAdjacentHTML('beforeend',spRow({name:'حلة '+(i+1)},i,pre));rows=w.querySelectorAll('.sprow')}
+    for(const k of ['capPe','capPeLen','capMm','capMmLen']){if(has(sp[k])){const el=rows[i].querySelector(`[data-k="${k}"]`);if(el){el.value=sp[k];mark(el);const u=rows[i].querySelector(`[data-uf="${k}"]`);if(u)u.value='m'}}}});
+  }
+  if(Array.isArray(v.spools)&&c=='reel'&&pre=='n_'){/* evaluation form has no spool editor rows beyond first */const w=document.getElementById(pre+'sps');const r0=w&&w.querySelector('.sprow');const sp=v.spools[0]||{};if(r0)for(const k of ['capPe','capPeLen','capMm','capMmLen']){if(has(sp[k])){const el=r0.querySelector(`[data-k="${k}"]`);if(el){el.value=sp[k];mark(el)}}}}
+  convHint(root,c,pre);
+  stt.textContent=n?`اتملت ${n} خانة (متعلّمة بالأخضر). راجعها قبل الحفظ.`:'مقدرتش أقرا مواصفات واضحة من الصورة. جرّب صورة أقرب وفيها إضاءة كويسة.';
+ }catch(err){
+  stt.textContent=err&&err.code=='not_granted'?'قراءة الصور مش متاحة هنا.':err&&err.code=='rate_limited'?'استنى شوية وجرّب تاني.':'حصلت مشكلة في قراءة الصورة. جرّب تاني.';
+  if(err&&err.code=='not_granted')document.documentElement.classList.remove('canphoto');
+ }
+}
+function convHint(root,c,pre){
+ const h=root.querySelector(`#${pre}hint`);if(!h)return;
+ const it=readForm(root,c,pre);let t='';
+ if(c=='line'||c=='leader'){
+  if(isBraid(it.ltype)||(!it.ltype&&c=='line')){const t0={...it,ltype:it.ltype||'braid'};const pe=peOf(t0),lb=lbOf(t0),d=diaOf(t0);
+   t=[!has(it.pe)&&has(pe)?`≈ PE ${pe}`:'',!has(it.lb)&&has(lb)?`≈ ${lb}lb`:'',!has(it.dia)&&has(d)?`≈ قطر ${d} مم`:''].filter(Boolean).join(' · ');}
+  else if(has(it.lb))t=`${kg(it.lb)} كجم`;
+ }
+ if(c=='rod'){const x=rodX(it);if(x._lbFromPe)t=`≈ خيط ${rtxt(x.lineMin,x.lineMax,'lb')} (محسوب من الـPE)`;else if((has(it.lineMin)||has(it.lineMax))&&!has(it.peMin)&&!has(it.peMax))t=`≈ PE ${rtxt(has(it.lineMin)?lb2pe(it.lineMin):null,has(it.lineMax)?lb2pe(it.lineMax):null,'')} لو هتستخدم برايد`}
+ h.textContent=t?'التحويل: '+t:'';
+}
+function readForm(root,c,pre){
+ const it={cat:c};
+ root.querySelectorAll('[name]').forEach(e=>{if(e.closest('.sprow')||e.name.endsWith('__u'))return;const k=e.name;let v=e.value.trim();if(NUMS.has(k)&&v!==''&&root.querySelector(`[name="${k}__u"]`)?.value=='yd')v=String(Math.round(parseFloat(v)*YD));if(NUMS.has(k))v=v===''?null:parseFloat(v);if(v!==''&&v!==null&&!Number.isNaN(v))it[k]=v});
+ const spw=root.querySelector(`#${pre}sps`);
+ if(spw)it.spools=[...spw.querySelectorAll('.sprow')].map(r=>{const o={};r.querySelectorAll('[data-k]').forEach(e=>{const v=e.value.trim();if(v==='')return;let n=parseFloat(v);if(r.querySelector(`[data-uf="${e.dataset.k}"]`)?.value=='yd')n=Math.round(n*YD);o[e.dataset.k]=['name','lineId','lineDate'].includes(e.dataset.k)?v:n});return o});
+ const s=root.querySelector(`#${pre}sty`);if(s)it.styles=[...s.querySelectorAll('input:checked')].map(e=>e.value);
+ return it;
+}
+let editing=null,fmode='gear',afterSave=null;
+function openForm(c,it,opts={}){
+ fmode='gear';editing=it&&it.id?it:null;afterSave=opts.after||null;it=it||{};
+ $('#frm').innerHTML=`<h2>${editing?'تعديل':'إضافة'} ${CATS[c].one} <span class="note">${CATS[c].en}</span></h2>
+ ${fieldsHtml(c,it,'f_')}
+ <p class="note">املا اللي تعرفه بس. المواصفات غالبًا مكتوبة على العود نفسه أو على علبة المكنة والخيط، وكل ما تكمل فحص التوافق يبقى أدق.</p>
+ <div class="row"><button type="button" class="btn ghost" id="cancel">إلغاء</button><button class="btn">حفظ</button></div>`;
+ $('#frm').dataset.cat=c;$('#dlg').showModal();convHint($('#frm'),c,'f_');
+}
+function openWish(w){
+ fmode='wish';editing=w&&w.id?w:null;w=w||{};
+ $('#frm').innerHTML=`<h2>${editing?'تعديل':'إضافة'} في قايمة الشراء</h2><div class="fields">
+ <label class="full">الاسم<input name="name" id="w_name" value="${esc(w.name||'')}" required></label>
+ <label>النوع<select name="cat"><option value="">—</option>${ORDER.map(c=>`<option value="${c}"${w.cat==c?' selected':''}>${CATS[c].en}</option>`).join('')}</select></label>
+ <label>الأولوية<select name="pri">${PRI.map(([k,n])=>`<option value="${k}"${String(w.pri||2)==k?' selected':''}>${n}</option>`).join('')}</select></label>
+ <label class="full">ملاحظات<textarea name="notes">${esc(w.notes||'')}</textarea></label></div>
+ <div class="row"><button type="button" class="btn ghost" id="cancel">إلغاء</button><button class="btn">حفظ</button></div>`;
+ $('#dlg').showModal();
+}
+function openCombo(c){
+ fmode='combo';editing=c&&c.id?c:null;c=c||{};
+ const sel=(k,cat,l,opt)=>{const li=items.filter(x=>x.cat==cat);return`<label>${l}<select name="${k}"><option value="">${opt||'—'}</option>${li.map(x=>`<option value="${esc(x.id)}"${c[k]==x.id?' selected':''}>${esc(iname(x))}</option>`).join('')}</select></label>`};
+ const sty=new Set(c.styles||[]);
+ $('#frm').innerHTML=`<h2>${editing?'تعديل':'حفظ'} تركيبة</h2><div class="fields">
+ <label class="full">اسم التركيبة<input name="name" value="${esc(c.name||'')}" placeholder="مثلًا: تسقيط من السقالة"></label>
+ ${sel('rodId','rod','العود')}${sel('reelId','reel','المكنة')}${sel('lineId','line','الخيط الرئيسي')}${sel('leaderId','leader','الليدر','— من غير ليدر —')}
+ <div class="full"><div style="font-size:14px;color:var(--mute);margin-bottom:6px">بتستخدمها في</div><div class="techpick" id="c_sty">${STY.map(([k,en])=>`<label><input type="checkbox" value="${k}"${sty.has(k)?' checked':''}>${esc(en)}</label>`).join('')}</div></div>
+ <label class="full">ملاحظات<textarea name="notes">${esc(c.notes||'')}</textarea></label></div>
+ <div id="cchk"></div>
+ <p class="note">القطع مش بتتحجز: نفس العود أو المكنة ينفع يبقى في كذا تركيبة.</p>
+ <div class="row"><button type="button" class="btn ghost" id="cancel">إلغاء</button><button class="btn">حفظ</button></div>`;
+ $('#dlg').showModal();comboCheck();
+}
+function comboForm(){const fd=new FormData($('#frm'));const o={};['name','rodId','reelId','lineId','leaderId','notes'].forEach(k=>o[k]=String(fd.get(k)||'').trim());o.styles=[...document.querySelectorAll('#c_sty input:checked')].map(e=>e.value);return o}
+function comboCheck(){const w=$('#cchk');if(!w)return;const s=evalCombo(comboForm());const r=[...s.res,...s.notes];w.innerHTML=r.length?`<div class="m" style="margin-top:10px;font-weight:700">التوافق:</div>${r.map(z=>`<div class="m ${z.l}">${esc(z.m)}</div>`).join('')}`:''}
+$('#frm').addEventListener('change',()=>{if(fmode=='combo')comboCheck()});
+$('#frm').addEventListener('input',()=>{if(fmode=='gear')convHint($('#frm'),$('#frm').dataset.cat,'f_')});
+document.addEventListener('input',e=>{const f=e.target.closest&&e.target.closest('#nfrm');if(f)convHint(f,st.ncat,'n_')});
+$('#frm').addEventListener('submit',async e=>{
+ e.preventDefault();
+ try{
+ if(fmode=='trip'){
+  const fd=new FormData($('#frm'));const opts=window.__topts||[];
+  const setups=[...document.querySelectorAll('#t_opts input:checked')].map(e=>opts[+e.value]).filter(Boolean);
+  const t={...(editing||{}),id:editing?.id||uid(),name:String(fd.get('name')||'').trim()||'رحلة',date:String(fd.get('date')||today()),styles:[...document.querySelectorAll('#t_sty input:checked')].map(e=>e.value),setups,created:editing?.created||Date.now()};
+  $('#dlg').close();await save('trips',t);st.tripId=t.id;location.hash='tripx';return;
+ }
+ if(fmode=='finish'){
+  const t=editing;
+  const ct=[...document.querySelectorAll('#crows .crow')].map(r=>{const o={};r.querySelectorAll('[data-c]').forEach(e=>{if(e.value!=='')o[e.dataset.c]=e.value});return o}).filter(o=>o.species||o.count);
+  const lost=[...document.querySelectorAll('#lrows .lrow')].map(r=>({id:r.querySelector('[data-l=id]').value,qty:+r.querySelector('[data-l=qty]').value||0})).filter(l=>l.id&&l.qty>0);
+  const prev={};for(const l of t.lost||[])prev[l.id]=(prev[l.id]||0)+(+l.qty||0);
+  const now={};for(const l of lost)now[l.id]=(now[l.id]||0)+l.qty;
+  $('#dlg').close();
+  for(const id of new Set([...Object.keys(prev),...Object.keys(now)])){const diff=(now[id]||0)-(prev[id]||0);const it=by[id];if(it&&diff)await save('gear',{...it,qty:Math.max(0,(has(it.qty)?+it.qty:1)-diff),updated:Date.now()})}
+  await save('trips',{...t,done:true,catch:ct,lost,log:String(new FormData($('#frm')).get('log')||'').trim()});return;
+ }
+ if(fmode=='combo'){
+  const o=comboForm();const c={...(editing||{}),...o,id:editing?.id||uid(),name:o.name||'تركيبة',created:editing?.created||Date.now()};
+  $('#dlg').close();await save('combos',c);return;
+ }
+ if(fmode=='wish'){
+  const fd=new FormData($('#frm'));
+  const w={...(editing||{}),id:editing?.id||uid(),name:String(fd.get('name')||'').trim()||'بدون اسم',cat:fd.get('cat')||'',pri:+fd.get('pri')||2,notes:String(fd.get('notes')||'').trim(),created:editing?.created||Date.now()};
+  $('#dlg').close();await save('wish',w);return;
+ }
+ const c=$('#frm').dataset.cat,it=readForm($('#frm'),c,'f_');
+ it.id=editing?.id||uid();it.created=editing?.created||Date.now();it.updated=Date.now();
+ if(editing?.sample)it.sample=true;
+ $('#dlg').close();await save('gear',it);
+ if(afterSave){const a=afterSave;afterSave=null;await a(it)}
+ }catch(err){setStatus('الحفظ ما نفعش، جرّب تاني.')}
+});
+function spClick(e){
+ const b=e.target.closest('button');if(!b)return false;
+ if(b.dataset.addsp){const w=document.getElementById(b.dataset.addsp+'sps');const n=w.querySelectorAll('.sprow').length;w.insertAdjacentHTML('beforeend',spRow({name:'حلة '+(n+1)},n,b.dataset.addsp));return true}
+ if(b.dataset.rmsp){const r=b.closest('.sprow'),w=r.parentElement;if(w.querySelectorAll('.sprow').length>1)r.remove();return true}
+ return false;
+}
+$('#frm').addEventListener('click',e=>{if(spClick(e))return;if(e.target.id=='addc'){$('#crows').insertAdjacentHTML('beforeend',window.__crow({}));return}if(e.target.id=='addl'){$('#lrows').insertAdjacentHTML('beforeend',window.__lrow({}));return}if(e.target.id=='cancel')$('#dlg').close()});
+
+/* ===== routing ===== */
+let view='dash';
+function renderAll(){
+ by=Object.fromEntries(items.map(i=>[i.id,i]));S=build(items);
+ const fn={dash:vDash,gear:vGear,compat:vCompat,setups:vSetups,trip:vTripHome,tripx:vTripX,search:vSearch,shop:vShop}[view];
+ const a=document.activeElement,aid=a&&a.id,pos=a&&a.selectionStart;
+ $('#view').innerHTML=fn();
+ if(aid&&(aid=='q'||aid=='sq')){const n=document.getElementById(aid);if(n){n.focus();try{n.setSelectionRange(pos,pos)}catch(e){}}}
+}
+function route(){
+ if(!me){showLogin();return}
+ let h=location.hash.slice(1);const SH={gaps:'gaps',wishlist:'wish',buy:'new'};if(SH[h]){st.shop=SH[h];h='shop'}view=VIEWS.some(v=>v[0]==h)||h in HIDDEN?h:'dash';
+ const nv=h in HIDDEN?HIDDEN[h]:view;
+ document.querySelectorAll('#nav a').forEach(a=>a.classList.toggle('on',a.dataset.v==nv));
+ renderAll();
+}
+addEventListener('hashchange',route);
+
+const SAMPLE=[
+ {key:'r1',cat:'rod',name:'Grappler Type J 1.9',brand:'Shimano',seat:'spinning',len:1.9,power:'MH',action:'F',peMin:2,peMax:3,lineMin:30,lineMax:50,lureMin:100,lureMax:200,styles:['fastjig','boat']},
+ {key:'r2',cat:'rod',name:'Lateo 2.7',brand:'Daiwa',seat:'spinning',len:2.7,power:'M',action:'F',lineMin:10,lineMax:20,peMin:0.8,peMax:1.5,lureMin:10,lureMax:40,styles:['shore']},
+ {key:'r3',cat:'rod',name:'عود تسقيط 2.4',brand:'—',seat:'spinning',len:2.4,power:'ML',action:'M',lineMin:8,lineMax:20,lureMin:10,lureMax:60,styles:['boat','pier']},
+ {key:'r4',cat:'rod',name:'عود سلو جيج 1.98',brand:'Tailwalk',seat:'conv',len:1.98,power:'M',action:'S',peMin:1.5,peMax:2.5,lineMin:25,lineMax:40,lureMin:100,lureMax:300,styles:['slowjig','reef']},
+ {key:'l1',cat:'line',name:'برايد X8 رقم 3',brand:'YGK',ltype:'braid8',pe:3,lb:45,len:300},
+ {key:'l2',cat:'line',name:'برايد X8 رقم 1',brand:'Varivas',ltype:'braid8',pe:1,lb:18,len:150},
+ {key:'m1',cat:'reel',name:'Stella SW 6000',brand:'Shimano',rtype:'spinning',size:'6000',drag:13,ratio:'5.7:1',lineMin:30,lineMax:50,spools:[{name:'الحلة الأصلية',capPe:3,capPeLen:300,lineRef:'l1',lineLen:300,lineDate:'2025-09-01'}],serviceDate:'2025-08-15',styles:['fastjig']},
+ {key:'m2',cat:'reel',name:'Exist 3000',brand:'Daiwa',rtype:'spinning',size:'3000',drag:10,lineMin:8,lineMax:20,spools:[{name:'حلة A',capPe:1,capPeLen:200,lineRef:'l2',lineLen:150},{name:'حلة B (ضحلة)',capPe:0.8,capPeLen:150}]},
+ {key:'d1',cat:'leader',name:'ليدر فلورو 40lb',brand:'Seaguar',ltype:'fluoro',lb:40,len:30},
+ {key:'d2',cat:'leader',name:'ليدر فلورو 16lb',brand:'Seaguar',ltype:'fluoro',lb:16,len:50},
+ {key:'j1',cat:'lure',name:'جيج 150جم',brand:'Jigging Master',ltype:'metal',wt:150,qty:3,styles:['fastjig']},
+ {key:'j2',cat:'lure',name:'ستيك بيت 30جم',brand:'Duo',ltype:'stick',wt:30,qty:2,styles:['shore']},
+ {key:'j3',cat:'lure',name:'سلو جيج 200جم',brand:'Shimano',ltype:'slow',wt:200,qty:0,styles:['slowjig','reef']},
+ {key:'a1',cat:'acc',name:'أسيست هوك 3/0',brand:'Owner',atype:'assist',size:'3/0',qty:6,styles:['fastjig']}
+];
+
+/* ===== events ===== */
+document.addEventListener('click',async e=>{
+ const lb=e.target.closest('[data-login]');if(lb){login(lb.dataset.login);return}
+ if(e.target.id=='logout'){logout();return}
+ if(e.target.id=='dl'){const fname=`fishing-gear-${today()}.json`;const blob=new Blob([JSON.stringify({app:'fishing-gear-manager',name:me,date:today(),items,wish,combos,trips},null,1)],{type:'application/json'});lsSet('fgm.lastBackup.'+keyOf(me),today());
+  try{const file=new File([blob],fname,{type:'application/json'});if(navigator.canShare&&navigator.canShare({files:[file]})){await navigator.share({files:[file],title:'نسخة احتياطية لعدة الصيد'});$('#dlmsg').textContent='اتبعتت.';renderAll();return}}catch(err){if(err&&err.name=='AbortError')return}
+  const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=fname;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),4000);$('#dlmsg').textContent='اتنزّل الملف.';return}
+ const ta=e.target.closest('[data-topen]');if(ta){st.tripId=ta.dataset.topen;if(location.hash=='#tripx'){e.preventDefault();renderAll()}return}
+ const b=e.target.closest('button');if(!b||b.closest('#frm'))return;if(spClick(e))return;
+ const d=b.dataset;
+ try{
+ if(d.add)openForm(d.add);
+ else if(d.cat){st.cat=d.cat;renderAll()}
+ else if(d.gocat){st.cat=d.gocat;location.hash='gear'}
+ else if(d.edit){const it=by[d.edit];if(it)openForm(it.cat,it)}
+ else if(d.del){if(d.sure){await del('gear',d.del)}else{d.sure=1;b.textContent='متأكد؟';b.style.color='var(--bad)';setTimeout(()=>{if(b.isConnected){delete b.dataset.sure;b.textContent='مسح';b.style.color=''}},4000)}}
+ else if(d.q){const it=by[d.q];if(it){const n=Math.max(0,(has(it.qty)?+it.qty:1)+(+d.d));await save('gear',{...it,qty:n,updated:Date.now()})}}
+ else if(d.fit){st.citem=d.fit;location.hash='compat'}
+ else if(d.sf){st.sfilter=d.sf;renderAll()}
+ else if(d.trip){st.trip=d.trip;renderAll()}
+ else if(d.shop){st.shop=d.shop;renderAll()}
+ else if(d.ncat){st.ncat=d.ncat;renderAll()}
+ else if(b.id=='nclear'){st.cand=null;renderAll()}
+ else if(b.id=='n2wish'&&st.cand){const{id,...rest}=st.cand;await save('wish',{...rest,id:uid(),pri:2,created:Date.now(),name:rest.name||CATS[rest.cat].one});b.textContent='اتضافت لقايمة الشراء ✓';b.disabled=true}
+ else if(b.id=='n2inv'&&st.cand){const{id,...rest}=st.cand;openForm(rest.cat,rest)}
+ else if(d.g2w!==undefined){await save('wish',{id:uid(),name:d.g2w,cat:d.gc||'',pri:1,notes:'من النواقص التلقائية',created:Date.now()});b.textContent='اتنقلت ✓';b.disabled=true}
+ else if(b.id=='wadd')openWish();
+ else if(b.id=='cnew')openCombo();
+ else if(d.tsub){st.tsub=d.tsub;renderAll()}
+ else if(b.id=='tnew')openTrip();
+ else if(d.tedit){const t=trips.find(x=>x.id==d.tedit);if(t)openTrip(t)}
+ else if(d.tfinish){const t=trips.find(x=>x.id==d.tfinish);if(t)openFinish(t)}
+ else if(d.tdel){if(d.sure){await del('trips',d.tdel);location.hash='trip'}else{d.sure=1;b.textContent='متأكد؟';b.style.color='var(--bad)';setTimeout(()=>{if(b.isConnected){delete b.dataset.sure;b.textContent='مسح';b.style.color=''}},4000)}}
+ else if(d.prm){const t=trips.find(x=>x.id==st.tripId);if(t)await save('trips',{...t,custom:(t.custom??BASICS).filter(x=>x!=d.prm)})}
+ else if(b.id=='punall'){const t=trips.find(x=>x.id==st.tripId);if(t)await save('trips',{...t,checked:{}})}
+ else if(d.svc){const it=by[d.svc];if(it){await save('gear',{...it,serviceDate:today(),updated:Date.now()});b.textContent='اتسجّلت ✓'}}
+ else if(d.csave!==undefined){const s=S[+d.csave];if(s)openCombo({rodId:s.rod?.id,reelId:s.reel?.id,lineId:s.line?.id,leaderId:s.leader?.id||'',styles:[...(s.rod?.styles||[])]})}
+ else if(d.cedit){const c=combos.find(x=>x.id==d.cedit);if(c)openCombo(c)}
+ else if(d.cdel){if(d.sure){await del('combos',d.cdel)}else{d.sure=1;b.textContent='متأكد؟';b.style.color='var(--bad)';setTimeout(()=>{if(b.isConnected){delete b.dataset.sure;b.textContent='مسح';b.style.color=''}},4000)}}
+ else if(d.wedit){const w=wish.find(x=>x.id==d.wedit);if(w)openWish(w)}
+ else if(d.wdel){if(d.sure){await del('wish',d.wdel)}else{d.sure=1;b.textContent='متأكد؟';b.style.color='var(--bad)';setTimeout(()=>{if(b.isConnected){delete b.dataset.sure;b.textContent='مسح';b.style.color=''}},4000)}}
+ else if(d.wbuy){const w=wish.find(x=>x.id==d.wbuy);if(w){const{id,pri,done,created,...rest}=w;openForm(w.cat,rest,{after:async()=>save('wish',{...w,done:true})})}}
+ else if(b.id=='sample'){
+  const ids={};SAMPLE.forEach(s=>ids[s.key]='s'+Math.random().toString(36).slice(2,9));
+  for(const s of SAMPLE){const{key,...it}=s;if(it.spools)it.spools=it.spools.map(({lineRef,...sp})=>lineRef?{...sp,lineId:ids[lineRef]}:sp);await save('gear',{...it,id:ids[key],sample:true,created:Date.now()})}
+ }
+ else if(b.id=='unsample'){for(const s of items.filter(x=>x.sample))await del('gear',s.id)}
+ else if(b.id=='cp'){const txt=JSON.stringify({items,wish,combos,trips});try{await navigator.clipboard.writeText(txt);$('#cpmsg').textContent=`اتنسخ (${items.length} قطعة، ${wish.length} في قايمة الشراء).`}catch(err){$('#imp').value=txt;$('#cpmsg').textContent='النسخ التلقائي مش متاح: النص في الخانة تحت، انسخه بإيدك.'}}
+ else if(b.id=='impb'){
+  try{const d0=JSON.parse($('#imp').value);const arr=Array.isArray(d0)?d0:(d0.items||[]),wl=Array.isArray(d0)?[]:(d0.wish||[]);let n=0;
+   for(const it0 of arr){const it=norm(it0||{});if(CATS[it.cat]){await save('gear',{...it,id:String(it.id||uid())});n++}}
+   for(const w of wl){if(w&&w.name){await save('wish',{...w,id:String(w.id||uid())});n++}}
+   for(const c of (Array.isArray(d0)?[]:(d0.combos||[]))){if(c&&c.id){await save('combos',c);n++}}
+   for(const c of (Array.isArray(d0)?[]:(d0.trips||[]))){if(c&&c.id){await save('trips',c);n++}}
+   $('#impmsg').textContent=`اتضاف ${n}.`;$('#imp').value=''}catch(err){$('#impmsg').textContent='النص ده مش نسخة احتياطية سليمة.'}
+ }
+ }catch(err){setStatus('العملية ما نفعتش، جرّب تاني.')}
+});
+document.addEventListener('change',async e=>{
+ const t=e.target;
+ if(t.id=='upf0'&&t.files&&t.files[0]){const txt=await t.files[0].text();t.value='';try{const d0=JSON.parse(txt);const nm=String(d0.name||'').trim()||'أنا';lsSet(keyOf(nm),{items:d0.items||[],wish:d0.wish||[],combos:d0.combos||[],trips:d0.trips||[]});login(nm);setStatus(`رجعت عدة «${nm}»: ${(d0.items||[]).length} قطعة.`)}catch(err){alert0('الملف ده مش نسخة احتياطية سليمة.')}return}
+ if(t.id=='upf'&&t.files&&t.files[0]){const txt=await t.files[0].text();t.value='';try{const d0=JSON.parse(txt);let n=0;for(const it0 of d0.items||[]){const it=norm(it0||{});if(CATS[it.cat]){const i=items.findIndex(x=>x.id==it.id);i<0?items.push(it):items[i]=it;n++}}items=mergeSpools(items);for(const[k,arr]of[['wish',wish],['combos',combos],['trips',trips]])for(const x of d0[k]||[]){if(x&&x.id){const i=arr.findIndex(y=>y.id==x.id);i<0?arr.push(x):arr[i]=x;n++}}persistLocal();renderAll();$('#dlmsg').textContent=`رجع ${n} حاجة.`}catch(err){$('#dlmsg').textContent='الملف ده مش نسخة احتياطية سليمة.'}return}
+ if(t.dataset&&t.dataset.photo){const f=t.files&&t.files[0];t.value='';if(f)readPhoto(f,t.dataset.photo);return}
+ if(t.dataset&&t.dataset.pk){const tr=trips.find(x=>x.id==st.tripId);if(tr){const c={...(tr.checked||{})};if(t.checked)c[t.dataset.pk]=1;else delete c[t.dataset.pk];await save('trips',{...tr,checked:c})}return}
+ if(t.id=='paddi'&&t.value){const tr=trips.find(x=>x.id==st.tripId);if(tr)await save('trips',{...tr,extraIds:[...new Set([...(tr.extraIds||[]),t.value])]});return}
+ if(t.id=='addsel'&&t.value){const c=t.value;t.value='';openForm(c)}
+ if(t.id=='citem'){st.citem=t.value;renderAll()}
+ if(t.id=='crod'){st.crod=t.value;renderAll()}
+});
+document.addEventListener('input',e=>{if(e.target.id=='q'){st.q=e.target.value;renderAll()}});
+document.addEventListener('submit',e=>{
+ const f=e.target;
+ if(f.id=='sfrm'){e.preventDefault();st.sq=$('#sq').value;renderAll()}
+ if(f.id=='lgn'){e.preventDefault();login($('#lgname').value);return}
+ if(f.id=='padd'){e.preventDefault();const v=$('#paddt').value.trim();const tr=trips.find(x=>x.id==st.tripId);if(v&&tr)save('trips',{...tr,custom:[...(tr.custom??BASICS),v]});return}
+ if(f.id=='hs'){e.preventDefault();st.sq=$('#hq').value;if(location.hash=='#search')renderAll();else location.hash='search'}
+ if(f.id=='nfrm'){e.preventDefault();st.cand=readForm(f,st.ncat,'n_');st.cand.id='__cand';renderAll();$('#nres')?.scrollIntoView({block:'start'})}
+});
+const cur=lsGet(CK,'');if(cur)login(cur);else showLogin();
+if('serviceWorker' in navigator&&location.protocol=='https:')navigator.serviceWorker.register('sw.js').catch(()=>{});
+}
+</script>
+</body>
+</html>
